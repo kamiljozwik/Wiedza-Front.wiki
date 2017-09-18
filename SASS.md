@@ -102,7 +102,55 @@ a {
 Funkcja `complement($color)` zwróci nam kolor, który dobrze się prezentuje z podanym przez nas kolorem. Również dobrze używać z :hover.
 
 ## Content key-word
+Używane wewnątrz mixin'a, do podstawienia jakiegoś kodu w miejsce tagu `@content`
+Przykład użycia:
+``` css
+@mixin mQ($arg){                        // mQ = skrót od media-query
+ @media screen and (max-width: $arg){
+  @content                              // gdy wywołamy tego mixin, to kod który w niego wpiszemy, pojawi się w miejsce @content
+ }
+}
+```
+Dobre, do użycia z `media-query`, ponieważ możemy od razu stylizować element dla różnych rozmiarów viewport. Możemy to robić podczas normalnego stylizowania, a nie na końcu dokumentu podczas definiowania `media-queries`. Powyższy przykład, w głównym dokumencie możemy użyć następująco:
+``` css
+#cssSelector {
+ ul {..}
+ li {
+  width: 50px;
+  @include mQ(600px){
+   // to co będzie tutaj, będzie podstawione za @content w mixin'ie, więc stylizujemy jak ma wyglądać ten li na ekranie z max-width: 600px
+    width: 100%;
+  }
+ }
+}
+```
 
+## if statement
+Rozbudowujemy mixin z media-query z poprzedniego paragrafu. Chcemy żeby teraz wyglądało w CSS tak:
+` @media screen and (max-width: $val1) and (min-width: $val2) {} `
+Musimy akceptować teraz jeden albo dwa parametry przy wywołaniu mixin'a, więc zapisuje go tak:
+``` css
+@mixin mQ($arg...){    // ... oznacza, że nie ważne ile argumentów podamy, wewnątrz {} będzie to widoczne jako lista argumentów                        
+ @media screen and (max-width: nth($arg, 1)){  //nth(lisat, pozycja) zwraca nam element z listy na danej pozycji
+  @content
+ }
+}
+```
+Dodajemy `if` do naszego mixina, żeby sprawdzić ile argumentów zostało podanych:
+``` css
+@mixin mQ($arg...){    // ... oznacza, że nie ważne ile argumentów podamy, wewnątrz {} będzie to widoczne jako lista argumentów   
+ @if length($arg) == 1 {
+  @media screen and (max-width: nth($arg, 1)){
+   @content
+   }
+  }                     
+ @if length($arg) == 2 {
+  @media screen and (max-width: nth($arg, 1)) and (min-width: nth($arg, 2)){
+   @content
+   }
+}
+}
+```
 
 ## LINKS
 * http://sass-lang.com/
