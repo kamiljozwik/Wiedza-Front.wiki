@@ -1,4 +1,4 @@
-**Parent element (container)**
+# Parent element (container)
 
 **`display: flex`**  // tworzy container. Wszystkie elementy wewnątrz są od teraz flex items. Możemy zagnieżdżać wewnątrz siebie kontenery dla większej swobody. Zagnieżdżone kontenery będzie można wtedy pozycjonować jako flex-items.
 
@@ -21,7 +21,7 @@
 
 **`align-items: center`** // rozmieszcza elementy według cross-axis (cross-axis jest prostopadła do main-axis, więc jeżeli mamy `flex-flow: row` wtedy cross axis jest osią "góra-dół" a main-axis osią "lewo-prawo". `align-items: center` w tym przypadku wyśrodkuje elementy w pionie. 
 
-**Child elements (flex items)**
+# Child elements (flex items)
 
 **`flex-grow: 1`** // Elementy w wierszu zapełniają całą dostępną wolną przestrzeń w wierszu. Jeżeli w jednym wierszu jest kilka elementów (np div) i każdy z nich będzie miał ustawiony flex-grow jako 1 (albo jakąś inną tą samą wartość) to wszystkie te elementy będą równej szerokości i będą zajmowały całą dostępną szerokość. Jeżeli jeden z elementów będzie miał flex-grow dwukrotnie większą niż pozostałe, wtedy on będzie dwukrotnie szerszy. Można w pewnym sensie traktować to jako "columns in the grid". Proporcje zostają zachowane, gdy okno przeglądarki będzie się powiększać. Element z `flex-grow: 2` będzie powiększał się dwa razy szybciej niż element z `flex-grow: 1`.
 Jeżeli będziemy mieli kilka elementów i tylko jeden z nich będzie miał przypisane flex-grow - tylko on zajmie całą dostępną wolną przestrzeń w wierszu a pozostałe elementy będą miały swoją szerokość taką, jak zdefiniowane w css przez np. `width` albo `min-width`
@@ -32,6 +32,6 @@ Jeżeli będziemy mieli kilka elementów i tylko jeden z nich będzie miał przy
 
 **`order: 2`** // rozmieszczenie elementów na main-axis. Elementy z najmniejszą liczbą najbardziej po lewo. Gdy wszystkie elementy mają tą samą wartość, wtedy wyświetlane tak jak występują w DOM. 
 
-## LINKS ##
+## LINKS
 * https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 * http://www.cssmine.com/ebook/flexbox-container
