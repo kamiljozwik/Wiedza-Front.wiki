@@ -151,6 +151,16 @@ Dodajemy `if` do naszego mixina, żeby sprawdzić ile argumentów zostało podan
 }
 }
 ```
+Uycie tego mixina na elemencie w gwnym scss:
+``` css
+cssSelector {
+ ...
+ @include mQ(600px, 200px) {
+  // style, które zostaną wykonane w podanym zakresie rozmiaru ekranów
+  font-size: 32px; 
+ }
+}
+```
 
 ## LINKS
 * http://sass-lang.com/
