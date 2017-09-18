@@ -44,6 +44,14 @@ Przykładowa prosta animacja - przemieszczenie elementu wzdłuż osi X
   to {transform: translateX(500px)}
 }
 ```
+Notacja procentowa - możemy definiować więcej stanów niż tylko początek i koniec:
+```
+ @keyframes drive {
+  0% {transform: translateX(0)}
+  50% {transform: translateY(500px)}
+  100% {transform: translateX(600px)}
+}
+```
 Na selektorze obiektu w CSS ustawiamy:
 ```
 animation-name: drive;
@@ -73,10 +81,18 @@ Dodatkowe właściwości jakich możemy uzyć:
 * `ease-in-out` - zaczyna wolno, przyspiesza i pod koniec zwalnia. Prawie to samo co `ease`
 * `cubic-bezier(.42, 0, .58, 1)` - samemu definiujemy kiedy przyspiesza, kiedy zwalnia. Możemy wygenerować parametry na stronie www.cubic-bezier.com
 
+**transform-origin: 10px 10px`** // przenosimy oś, wokół której wykonujemy obrót wokół osiZ. Domyślnie punkt obrotu jest w środku elementu. Współrzędne `10px 10px` przeniosą środek obrotu w stronę lewego górnego rogu.
+
 ## Animation shorthand:
 `animation: name time delay timing-function looping direction`, przykładowo:
 
 `animation: wind 80s 2s linear infinite reverse`
+
+## Chaining animations:
+Łączenie ze sobą kilku animacji to dodawanie ich po przecinku:
+
+`animation: drive 80s 2s linear infinite reverse, jump 50s ease` - `drive` działa w nieskończoność a `jump` wykonuje się tylko raz.
+
 
 ## LINKS
 * https://daneden.github.io/animate.css/ - przykładowe efekty 
