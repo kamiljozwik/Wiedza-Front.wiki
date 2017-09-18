@@ -1,3 +1,4 @@
+## Transform 
 `transform: translateX(200px)` // przesunie element 200px w prawo (ujemna liczba przesunie w lewo). `translateY` przesuwa w pionie.
 
 `transform: translateX(-200px, 200px)` // przesunie 200px w lewo i 200px w dół. Shorthand
@@ -12,6 +13,22 @@
 
 `transform: rotateZ(60deg)`// obraca się tak jak wskazówki zegara, gdy kąt obrotu większy od zera. Przeciwnie do ruchu wskazówek zegara, gdy kąt ujemny. Jeżeli obrócimy element, obracają się też jego osie XYZ, więc jeżeli obrócimy wzdłuż osi Z o 90stopni a następnie przesuniemy wzdłuż osi Y, to przesuniemy element w prawo.
 
+## Transition
+`transition: 1s` // jeżeli cokolwiek zmieni się w wyglądzie tego elementu, ta zmiana ma trwać 1s. Przykładowo jeżeli mamy stylizację `element:hover {background: red}` wtedy kolor tła zmieni się z obecnego na czerwony w ciągu 1s a nie natychmiastowo. 
+
+`transition: background 1s` // teraz animowana (tzn. trwająca 1s) zmiana dotyczy tylko zmiany tła. Wszystkie inne zmiany (np. transform) wykonają się natychmiastowo. 
+
+`transition: property time delay timing`:
+* property - zmiana tego elemtu będzie miała ustawiony czas wykonania tej zmiany (np. background, color, transform)
+* time - czas trwania animacji
+* delay - opóźnienie animacji
+* timing :
+  1. linear - never speeds up and never slows down
+  2. ease-in - zaczyna wolno i przyśpiesza 
+  3. ease-out - zwalnia 
+  4. ....
+
+`transition: background 1s, transform 0.3s 2s linear` // inny czas trwania animacji dla różnych zmian. Dodatkowo `transform` ma ustawione 2s opóźnienia i timing function jako linear.
 
 ## LINKS
 * https://daneden.github.io/animate.css/ - przykładowe efekty 
