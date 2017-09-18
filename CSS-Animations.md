@@ -73,7 +73,7 @@ Dodatkowe właściwości jakich możemy uzyć:
 * `ease-in-out` - zaczyna wolno, przyspiesza i pod koniec zwalnia. Prawie to samo co `ease`
 * `cubic-bezier(.42, 0, .58, 1)` - samemu definiujemy kiedy przyspiesza, kiedy zwalnia. Możemy wygenerować parametry na stronie www.cubic-bezier.com
 
-##Animation shorthand:
+## Animation shorthand:
 `animation: name time delay timing-function looping direction`, przykładowo:
 
 `animation: wind 80s 2s linear infinite reverse`
