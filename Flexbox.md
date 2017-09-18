@@ -1,6 +1,6 @@
 **Parent element (container)**
 
-**`display: flex`**  // tworzy container. Wszystkie elementy wewnątrz są od teraz flex items
+**`display: flex`**  // tworzy container. Wszystkie elementy wewnątrz są od teraz flex items. Możemy zagnieżdżać wewnątrz siebie kontenery dla większej swobody. Zagnieżdżone kontenery będzie można wtedy pozycjonować jako flex-items.
 
 **`flex-wrap: wrap`** // gdy okno przeglądarki będzie się zmniejszało i element osiągnią swoją min szerokość, wtedy przeskoczy do drugiego (do kolejnego) wiersza i tam będzie zachowywał się zgodnie z innymi stylami flex (np. jeżeli będzie miał ustawiony `flex-grow: 1`, wtedy zajmie całą szerokość wiersza, bo będzie tam jako jedyny element.
 
