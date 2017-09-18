@@ -13,12 +13,11 @@
 * `space-around` - rozmieszcza elementy na całej szerokości wiersza i umieszcza równe odległości między nimi oraz dodaje odstęp pomiędzy brzegiem kontenera a pierwszy oraz ostatnim elementem.
 * `space-between` - to samo co `space-around`, tylko usuwa te odstępy pomiędzy brzegiem a pierwszym oraz ostatnim elementem. Podobny efekt otrzymamy używając `flex-start` a następnie na wszystkich flex-item ustawić `flex-grow: 1`
 
-**`flex-flow: ####`**
-* `row` - default, elementy umieszczane jeden obok drugiego w wierszu
-* `column` - elemty umieszczane jeden na drugim - rozmieszczenie w kolumnie. Block level elemets zajmą wtedy całą szerokość wiersza. `flex=basis` wtedy określa początkową wysokość elementu. 
-* `` - 
-
-
+**`flex-flow: ####`** // Flex Flow - A Shorthand for Flex-direction and Flex-wrap.
+* `row` - default, elementy umieszczane jeden obok drugiego w wierszu. Main axis idzie w poziomie
+* `column` - elemty umieszczane jeden na drugim - rozmieszczenie w kolumnie. Main axis idzie w pionie. Block level elemets zajmą wtedy całą szerokość wiersza. `flex=basis` wtedy określa początkową wysokość elementu. `justify-content` teraz rozmieszcza elementy w pionie, bo tak idzie main axis.
+* `row-reverse` - umieszcza elementy od prawej strony. Pierwszy element w DOM jest przy prawym brzegu.
+* `column-reverse` - analogicznie jak w przypadku row, ale z kolumną.
 
 **Child elements (flex items)**
 
@@ -31,3 +30,4 @@ Jeżeli będziemy mieli kilka elementów i tylko jeden z nich będzie miał przy
 
 ## LINKS ##
 http://www.cssmine.com/ebook/flexbox-container
+https://css-tricks.com/snippets/css/a-guide-to-flexbox/
