@@ -9,6 +9,9 @@
 **`justify-content: #####`** 
 * `center` - umieszcza elementy w centrum kontenera
 * `flex-end` - wyrównanie do prawej
+* `flex-start` - default behavior, wyrównanie do lewej
+* `space-around` - rozmieszcza elementy na całej szerokości wiersza i umieszcza równe odległości między nimi oraz dodaje odstęp pomiędzy brzegiem kontenera a pierwszy oraz ostatnim elementem.
+* `space-between` - to samo co `space-around`, tylko usuwa te odstępy pomiędzy brzegiem a pierwszym oraz ostatnim elementem. Podobny efekt otrzymamy używając `flex-start` a następnie na wszystkich flex-item ustawić `flex-grow: 1`
 
 
 **Child elements (flex items)**
