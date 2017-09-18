@@ -65,6 +65,18 @@ Dodatkowe właściwości jakich możemy uzyć:
 * `alternate` - animacja wykonywana w kolejności `from` -> `to`, następnie `to` -> `from`, następnie `from` -> `to` ...
 * `alternate-reverse` - animacja wykonywana w kolejności `to`->`from`, następnie `from`->`to`, następnie `to`->`from` ...
 
+**`animation-timing-function: ease`** // zachowanie się animacji. `easy` jest wartością domyślną. Inne przykładowe wartości:
+
+* `linear` - animacja cały czas z tą samą szybkością
+* `ease-in` - zaczyna wolno i przyspiesza
+* `ease-out` - zaczyna z normalną szybkością i zwalnia pod koniec
+* `ease-in-out` - zaczyna wolno, przyspiesza i pod koniec zwalnia. Prawie to samo co `ease`
+* `cubic-bezier(.42, 0, .58, 1)` - samemu definiujemy kiedy przyspiesza, kiedy zwalnia. Możemy wygenerować parametry na stronie www.cubic-bezier.com
+
+##Animation shorthand:
+`animation: name time delay timing-function looping direction`, przykładowo:
+
+`animation: wind 80s 2s linear infinite reverse`
 
 ## LINKS
 * https://daneden.github.io/animate.css/ - przykładowe efekty 
