@@ -30,6 +30,31 @@
 
 `transition: background 1s, transform 0.3s 2s linear` // inny czas trwania animacji dla różnych zmian. Dodatkowo `transform` ma ustawione 2s opóźnienia i timing function jako linear.
 
+## Keyframes
+```
+@keyframes name {
+  from {stanPoczątkowy}
+  to {stanKońcowy}
+}
+```
+Przykładowa prosta animacja - przemieszczenie elementu wzdłuż osi X
+```
+@keyframes drive {
+  from {transform: translateX(0)}
+  to {transform: translateX(500px)}
+}
+```
+Na selektorze obiektu w CSS ustawiamy:
+```
+animation-name: drive;
+animation-duration: 3s;
+```
+Dodatkowe właściwości jakich możemy uzyć:
+`animation-fill-mode: forwards` // dzięki temu animacja zostanie tam gdzie się skończy. Jeżeli tego nie dodamy, to domyślnie po wykonaniu animacji, element wróci do swojego początkowego położenia. Inne możliwe opcje to 
+  * backwards - element zostaje ustawiony i wystylizowany tak jak wskazuje na to początek animacji (a nie stylizacja w CSS), zostaje wykonana animacja i element wraca znowu do początkowego wystylizowania. 
+  * both - połączenie `forwards` oraz `backwards`. Element jest stylizowany i ustawiany tak jak wskazuje na to początek animacji i po wykonaniu animacji zostaje tak jak wskzauje na to koniec animacji. Nie wraca do początkowych ustawień.
+`animation-delay: 2s` // opóźnienie startu animacji. 
+
 ## LINKS
 * https://daneden.github.io/animate.css/ - przykładowe efekty 
 * https://css-tricks.com/almanac/properties/t/transform/ - więcej info na temat transform
