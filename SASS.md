@@ -91,4 +91,18 @@ W SASS możemy używać matematycznych operatorów `+ - * /`, np:
 Lista wszystkich dostępnych funkcji w SASS:
 http://sass-lang.com/documentation/Sass/Script/Functions.html
 
+Przykładowe użycie jednej z tych funkcji - `lighten($color, $amount)`, która to jest dobra przy użyciu z :hover ponieważ produkuje nam jaśniejszą wersję wybranego przez nas koloru.
+``` css
+a {
+ $:hover {
+  background: lighten($deepBlue, 5);  // odniesienie się do koloru, który jest zmienną. Cyfra określa jak bardzo chcemy rozjaśnić kolor
+ }
+}
+```
+Funkcja `complement($color)` zwróci nam kolor, który dobrze się prezentuje z podanym przez nas kolorem. Również dobrze używać z :hover.
 
+## Content key-word
+
+
+## LINKS
+* http://sass-lang.com/
