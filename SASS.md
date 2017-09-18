@@ -48,9 +48,47 @@ Użycie mixina:
   @include mixinName;
 }
 ```
+Możemy przekazywać zmienne do mixina:
+``` css
+@mixin mixinName($var1, $var2){
+  margin-right: $var1;
+  margin-bottom: $var1;
+  $:nth-child(#{$var2}n);  // użycie z nth-child. Musimy naszą zmienną otoczyć #{}
+}
+```
+a następnie użyć w głównym pliku scss:
+``` css
+#cssSelector {
+@include mixinName(15px, 5);
+  }
+````
+
 ## Importing external SASS files
 Pozwala nam na trzymanie oddzielnych styli w oddzielnych plikach, zrobić jeden plik tylko dla zmiennych, itp. Modularyzacja kodu - kilka małych plików zamiast jednego dużego.
 W programie prepros musimy odznaczyć `Auto Compile` dla dodatkowych plików i mieć to zaznaczone tylko dla głównego pliku - tego do którego importujemy inne pliki scss.
 ```
 @import "reset";  // importowanie pliku reset.scss, ktry znajduje się w tm samym katalogu co główny plik
 ```
+## Pseudo Classes
+Dodawanie pseudo klas (takich jak :hover, :after, itp. do elementu)
+``` css
+#cssSelector {
+li {width: 50px}
+a {
+  color: white;
+  &:hover {
+    background: #333; // stylizacja :hover 
+    }
+  }
+}
+```
+## Math operators
+W SASS możemy używać matematycznych operatorów `+ - * /`, np:
+
+`width: (40px * 2)`, co da nam 80px
+
+## Color Functions
+Lista wszystkich dostępnych funkcji w SASS:
+http://sass-lang.com/documentation/Sass/Script/Functions.html
+
+
