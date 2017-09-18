@@ -81,7 +81,7 @@ Dodatkowe właściwości jakich możemy uzyć:
 * `ease-in-out` - zaczyna wolno, przyspiesza i pod koniec zwalnia. Prawie to samo co `ease`
 * `cubic-bezier(.42, 0, .58, 1)` - samemu definiujemy kiedy przyspiesza, kiedy zwalnia. Możemy wygenerować parametry na stronie www.cubic-bezier.com
 
-**transform-origin: 10px 10px`** // przenosimy oś, wokół której wykonujemy obrót wokół osiZ. Domyślnie punkt obrotu jest w środku elementu. Współrzędne `10px 10px` przeniosą środek obrotu w stronę lewego górnego rogu.
+**`transform-origin: 10px 10px`** // przenosimy oś, wokół której wykonujemy obrót wokół osiZ. Domyślnie punkt obrotu jest w środku elementu. Współrzędne `10px 10px` przeniosą środek obrotu w stronę lewego górnego rogu.
 
 ## Animation shorthand:
 `animation: name time delay timing-function looping direction`, przykładowo:
