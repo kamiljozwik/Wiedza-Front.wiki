@@ -1,18 +1,22 @@
 **Parent element (container)**
 
-`display: flex`  // tworzy container. Wszystkie elementy wewnątrz są od teraz flex items
+**`display: flex`**  // tworzy container. Wszystkie elementy wewnątrz są od teraz flex items
 
-`flex-wrap: wrap` // gdy okno przeglądarki będzie się zmniejszało i element osiągnią swoją min szerokość, wtedy przeskoczy do drugiego (do kolejnego) wiersza i tam będzie zachowywał się zgodnie z innymi stylami flex (np. jeżeli będzie miał ustawiony `flex-grow: 1`, wtedy zajmie całą szerokość wiersza, bo będzie tam jako jedyny element.
+**`flex-wrap: wrap`** // gdy okno przeglądarki będzie się zmniejszało i element osiągnią swoją min szerokość, wtedy przeskoczy do drugiego (do kolejnego) wiersza i tam będzie zachowywał się zgodnie z innymi stylami flex (np. jeżeli będzie miał ustawiony `flex-grow: 1`, wtedy zajmie całą szerokość wiersza, bo będzie tam jako jedyny element.
 
-`flex-wrap: wrap-reverse` // przy zmniejszaniu przeglądarki, element wskoczy do wiersza powyżej.
+**`flex-wrap: wrap-reverse`** // przy zmniejszaniu przeglądarki, element wskoczy do wiersza powyżej.
+
+**`justify-content: #####`** 
+* `center` - umieszcza elementy w centrum kontenera
+* `flex-end` - wyrównanie do prawej
+
 
 **Child elements (flex items)**
 
-`flex-grow: 1` // Elementy w wierszu zapełniają całą dostępną wolną przestrzeń w wierszu. Jeżeli w jednym wierszu jest kilka elementów (np div) i każdy z nich będzie miał ustawiony flex-grow jako 1 (albo jakąś inną tą samą wartość) to wszystkie te elementy będą równej szerokości i będą zajmowały całą dostępną szerokość. Jeżeli jeden z elementów będzie miał flex-grow dwukrotnie większą niż pozostałe, wtedy on będzie dwukrotnie szerszy. Można w pewnym sensie traktować to jako "columns in the grid". Proporcje zostają zachowane, gdy okno przeglądarki będzie się powiększać. Element z `flex-grow: 2` będzie powiększał się dwa razy szybciej niż element z `flex-grow: 1`.
+**`flex-grow: 1`** // Elementy w wierszu zapełniają całą dostępną wolną przestrzeń w wierszu. Jeżeli w jednym wierszu jest kilka elementów (np div) i każdy z nich będzie miał ustawiony flex-grow jako 1 (albo jakąś inną tą samą wartość) to wszystkie te elementy będą równej szerokości i będą zajmowały całą dostępną szerokość. Jeżeli jeden z elementów będzie miał flex-grow dwukrotnie większą niż pozostałe, wtedy on będzie dwukrotnie szerszy. Można w pewnym sensie traktować to jako "columns in the grid". Proporcje zostają zachowane, gdy okno przeglądarki będzie się powiększać. Element z `flex-grow: 2` będzie powiększał się dwa razy szybciej niż element z `flex-grow: 1`.
 Jeżeli będziemy mieli kilka elementów i tylko jeden z nich będzie miał przypisane flex-grow - tylko on zajmie całą dostępną wolną przestrzeń w wierszu a pozostałe elementy będą miały swoją szerokość taką, jak zdefiniowane w css przez np. `width` albo `min-width`
 
-`flex-shrink: 1` // przeciwieństwo flex-grow. Definiuje, który element będzie zmniejszał się "bardziej", gdy okno przeglądarki będzie się zmniejszało. Gdy okno przeglądarki zmaksymalizowane, nie przynosi ten element żadnego wizualnego wpływu. 
+**`flex-shrink: 1`** // przeciwieństwo flex-grow. Definiuje, który element będzie zmniejszał się "bardziej", gdy okno przeglądarki będzie się zmniejszało. Gdy okno przeglądarki zmaksymalizowane, nie przynosi ten element żadnego wizualnego wpływu. 
 
-`flex-basis: 200px` // początkowa szerokość elementu. Działa niemal identycznie jak `min-width: 200px`. Element nie zmniejszy się bardziej niż 200px i przeskoczy do kolejnego wiersza. Gdy w wierszu zostanie już po jednym elemencie, wtedy gdy będziemy jeszcze bardziej zmniejszać przeglądarkę, wtedy już elementy zaczną się kurczyć poniżej 200px. Gdybyśmy mieli ustawione to jako `min-width: 200px`, wtedy element nie kurczyłby się, tylko na dole przeglądarki pojawił by się pasek do przesuwania widoku okna w przeglądarce. 
-
+**`flex-basis: 200px`** // początkowa szerokość elementu. Działa niemal identycznie jak `min-width: 200px`. Element nie zmniejszy się bardziej niż 200px i przeskoczy do kolejnego wiersza. Gdy w wierszu zostanie już po jednym elemencie, wtedy gdy będziemy jeszcze bardziej zmniejszać przeglądarkę, wtedy już elementy zaczną się kurczyć poniżej 200px. Gdybyśmy mieli ustawione to jako `min-width: 200px`, wtedy element nie kurczyłby się, tylko na dole przeglądarki pojawił by się pasek do przesuwania widoku okna w przeglądarce. 
 
