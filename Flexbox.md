@@ -13,6 +13,12 @@
 * `space-around` - rozmieszcza elementy na całej szerokości wiersza i umieszcza równe odległości między nimi oraz dodaje odstęp pomiędzy brzegiem kontenera a pierwszy oraz ostatnim elementem.
 * `space-between` - to samo co `space-around`, tylko usuwa te odstępy pomiędzy brzegiem a pierwszym oraz ostatnim elementem. Podobny efekt otrzymamy używając `flex-start` a następnie na wszystkich flex-item ustawić `flex-grow: 1`
 
+**`flex-flow: ####`**
+* `row` - default, elementy umieszczane jeden obok drugiego w wierszu
+* `column` - elemty umieszczane jeden na drugim - rozmieszczenie w kolumnie. Block level elemets zajmą wtedy całą szerokość wiersza. `flex=basis` wtedy określa początkową wysokość elementu. 
+* `` - 
+
+
 
 **Child elements (flex items)**
 
@@ -23,3 +29,5 @@ Jeżeli będziemy mieli kilka elementów i tylko jeden z nich będzie miał przy
 
 **`flex-basis: 200px`** // początkowa szerokość elementu. Działa niemal identycznie jak `min-width: 200px`. Element nie zmniejszy się bardziej niż 200px i przeskoczy do kolejnego wiersza. Gdy w wierszu zostanie już po jednym elemencie, wtedy gdy będziemy jeszcze bardziej zmniejszać przeglądarkę, wtedy już elementy zaczną się kurczyć poniżej 200px. Gdybyśmy mieli ustawione to jako `min-width: 200px`, wtedy element nie kurczyłby się, tylko na dole przeglądarki pojawił by się pasek do przesuwania widoku okna w przeglądarce. 
 
+## LINKS ##
+http://www.cssmine.com/ebook/flexbox-container
