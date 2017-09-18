@@ -50,10 +50,21 @@ animation-name: drive;
 animation-duration: 3s;
 ```
 Dodatkowe właściwości jakich możemy uzyć:
+
 `animation-fill-mode: forwards` // dzięki temu animacja zostanie tam gdzie się skończy. Jeżeli tego nie dodamy, to domyślnie po wykonaniu animacji, element wróci do swojego początkowego położenia. Inne możliwe opcje to 
-  * backwards - element zostaje ustawiony i wystylizowany tak jak wskazuje na to początek animacji (a nie stylizacja w CSS), zostaje wykonana animacja i element wraca znowu do początkowego wystylizowania. 
-  * both - połączenie `forwards` oraz `backwards`. Element jest stylizowany i ustawiany tak jak wskazuje na to początek animacji i po wykonaniu animacji zostaje tak jak wskzauje na to koniec animacji. Nie wraca do początkowych ustawień.
+  * `backwards` - element zostaje ustawiony i wystylizowany tak jak wskazuje na to początek animacji (a nie stylizacja w CSS), zostaje wykonana animacja i element wraca znowu do początkowego wystylizowania. 
+  * `both` - połączenie `forwards` oraz `backwards`. Element jest stylizowany i ustawiany tak jak wskazuje na to początek animacji i po wykonaniu animacji zostaje tak jak wskzauje na to koniec animacji. Nie wraca do początkowych ustawień.
+
 `animation-delay: 2s` // opóźnienie startu animacji. 
+
+`animation-iteration-count: 3` // trzykrotne powtórzenie animacji. Jeżeli zamiast liczby wstawimy `infinite` - powtarzanie w nieskończoność.
+
+`animation-direction: normal` // kierunek animacji. Domyślnie `normal`. Animacja wykonuje się w kolejności `from` -> `to` Inne opcje:
+
+* `reverse` - animacja wykonywana w kolejności `to`->`from`
+* `alternate` - animacja wykonywana w kolejności `from` -> `to`, następnie `to` -> `from`, następnie `from` -> `to` ...
+* `alternate-reverse` - animacja wykonywana w kolejności `to`->`from`, następnie `from`->`to`, następnie `to`->`from` ...
+
 
 ## LINKS
 * https://daneden.github.io/animate.css/ - przykładowe efekty 
