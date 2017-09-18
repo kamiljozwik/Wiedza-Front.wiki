@@ -10,4 +10,9 @@
 
 `transform: rotateY(60deg)` // oś obrotu w pionie, jak kebab. Element wizualnie dla nas będzie zmniejszał szerokość. 
 
-`transform: rotateZ(60deg)`// obraca się tak jak wskazówki zegara, gdy kąt obrotu większy od zera. Przeciwnie do ruchu wskazówek zegara, gdy kąt ujemny. 
+`transform: rotateZ(60deg)`// obraca się tak jak wskazówki zegara, gdy kąt obrotu większy od zera. Przeciwnie do ruchu wskazówek zegara, gdy kąt ujemny. Jeżeli obrócimy element, obracają się też jego osie XYZ, więc jeżeli obrócimy wzdłuż osi Z o 90stopni a następnie przesuniemy wzdłuż osi Y, to przesuniemy element w prawo.
+
+
+## LINKS
+* https://daneden.github.io/animate.css/ - przykładowe efekty 
+* https://css-tricks.com/almanac/properties/t/transform/ - więcej info na temat transform
