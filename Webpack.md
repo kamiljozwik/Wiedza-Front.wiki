@@ -39,3 +39,4 @@ Stworzony gist, który zawiera kod dla pliku webpack.config.js, który działa z
 W pliku package.json, możemy dodać skrypt, który uruchomi nam webpack'a oraz webpack dev server, który będzie sam przeładowywał stronę, gdy zmiany zostaną zapisane. W obiekcie `script` dodajemy linię:
 `"build": "webpack -d && webpack-dev-server --content-base src/ --inline --hot --port 1234"`
 Teraz po wpisaniu `npm run build` w cmd, uruchomimy webpack z dev serverem.
+W pliku HTML odnosimy się w `<script>` do pliku `bundle.js`
