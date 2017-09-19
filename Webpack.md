@@ -35,3 +35,7 @@ Oprócz modułów wymienionych w "Babel loaders" instalujemy dodatkowo preset `b
 Dodatkowo oprócz modułu webpack, instalujemy również `webpack-dev-server`.
 Stworzony gist, który zawiera kod dla pliku webpack.config.js, który działa z React. Plik od netninja.
 * https://gist.github.com/iamshaunjp/a1c8fb653ddd5d27c3e38ab55e3c0a44
+
+W pliku package.json, możemy dodać skrypt, który uruchomi nam webpack'a oraz webpack dev server, który będzie sam przeładowywał stronę, gdy zmiany zostaną zapisane. W obiekcie `script` dodajemy linię:
+`"build": "webpack -d && webpack-dev-server --content-base src/ --inline --hot --port 1234"`
+Teraz po wpisaniu `npm run build` w cdm uruchomimy webpack z dev serverem.
