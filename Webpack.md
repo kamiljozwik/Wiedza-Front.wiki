@@ -29,3 +29,9 @@ Webpack potrafi przetłumaczyć SASS na CSS.
 Musimy zainstalować przez npm moduły `node-sass` oraz `sass-loader` jako dev-dependencies.
 
 Teraz tworzymy style w SASS (rozszerzenie scss). W pliku `.js` importujemy poprzez `require` plik .scss. Webpack zamieni scss na css oraz wystylizuje elementy w DOM. 
+
+## Webpack with React
+Oprócz modułów wymienionych w "Babel loaders" instalujemy dodatkowo preset `babel-preset-react` z npm.
+Dodatkowo oprócz modułu webpack, instalujemy również `webpack-dev-server`.
+Stworzony gist, który zawiera kod dla pliku webpack.config.js, który działa z React. Plik od netninja.
+* https://gist.github.com/iamshaunjp/a1c8fb653ddd5d27c3e38ab55e3c0a44
