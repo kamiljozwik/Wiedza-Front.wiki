@@ -7,6 +7,17 @@ Możemy wywołać uruchomienie webpacka z wiersza poleceń, tam wskazać mu plik
 `webpack script-1.js ./bundle.js`
 
 ## webpack.config
-Zawiera całą konfigurację dla webpack. Wystarczy w przyszłości uruchomić z wiersza poleceń tylko `webpack`.
+Zawiera całą konfigurację dla webpack. Wystarczy w przyszłości uruchomić z wiersza poleceń tylko `webpack` a webpack odczyta ustawienia z pliku config.
 Kod znajduje się w gist pod nazwą - 'webpack.config.js'
+* https://gist.github.com/kamiljozwik/0b951acf20f02c461dd00d119932c9ea#file-webpack-config-js
+
+## Babel loaders
+Transform ES2015 or JSX in vanilla JS
+
+Wymagane kroki: 
+* install babel-core and babel-loader via npm
+* install any presets we will be using to perform transformation
+* configure `webpack.config` to tell webpack to use babel to transform our code
+
+
 
