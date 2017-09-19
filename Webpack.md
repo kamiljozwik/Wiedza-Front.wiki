@@ -14,10 +14,18 @@ Kod znajduje się w gist pod nazwą - 'webpack.config.js'
 ## Babel loaders
 Transform ES2015 or JSX in vanilla JS
 
-Wymagane kroki: 
-* install babel-core and babel-loader via npm
-* install any presets we will be using to perform transformation
-* configure `webpack.config` to tell webpack to use babel to transform our code
+**Wymagane kroki:** 
+* install babel-core and babel-loader via npm: `npm install babel-core babel-loader --save-dev`
+* install any presets we will be using to perform transformation: `npm install babel-preset-es2015 --save-dev`
+* configure `webpack.config` to tell webpack to use babel to transform our code - sprawdź gist
 
+## CSS loaders
+Korzystamy z dwóch loaderów `css-loader`, który ładuje css do plików JavaScript, natomiast `style-loader` dodaje ten css do DOM. Instalujemy za pomocą `npm` jako dev dependency.
 
+Możemy teraz mieć kilka plików css, każdy stylizujący inny komponent. W pliku `.js` każdego z tych komponentów importujemy  plik `.css`, który stylizuje treść generowaną przez ten plik `require(./css/header.css)` a następnie webpack umieści to wszystko w jednym pliku `bundle.js`.
 
+## SASS loaders
+Webpack potrafi przetłumaczyć SASS na CSS. 
+Musimy zainstalować przez npm moduły `node-sass` oraz `sass-loader` jako dev-dependencies.
+
+Teraz tworzymy style w SASS (rozszerzenie scss). W pliku `.js` importujemy poprzez `require` plik .scss. Webpack zamieni scss na css oraz wystylizuje elementy w DOM. 
