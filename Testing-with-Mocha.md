@@ -18,11 +18,12 @@ describe('NazwaGrupyTestowej', () => {
 Zalecane jest tworzenie pojedynczego pliku z testami dla jednego komponentu.
 
 ## Biblioteka chai-jquery 
-Możemy korzystać z wielu assertions, które już są dostępne w tej bibliotece. Mocno ułatwia tworzenie założeń, czyli tego co jest wykonywane w `expect`.
+Możemy korzystać z wielu assertions, które już są dostępne w tej bibliotece. Mocno ułatwia tworzenie założeń, czyli tego co jest wykonywane w `expect`. jQuery tylko do testów, nie do produkcyjnej wersji aplikacji.
 Jako, że jest to jQuery, możemy łatwo robić assertion dla elementów z DOM, np. czy element ma daną klasę albo atrybut, np.
 ``` javascript
 it('has the correct class', () => {
     expect(component).to.have.class('comment-box');
+    // expect(component.find('textarea')).to.exist; // inny przykład
   });
 ```
 
