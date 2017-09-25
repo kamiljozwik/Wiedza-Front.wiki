@@ -70,6 +70,7 @@ describe('Comments Reducer', () => {
 });
 
 ``` 
+`expect(commentReducer(undefined, {})).to.eql([]);` -> `undefined` oznacza, że przekazujemy nieznany stan, `{}`, oznacza, że przkazujemy pusty obiekt oznaczający brak action. Robimy to, żeby wewnątrz reducera `action.type` nie wyrzucił błędu mówiące, że action is 'undefined'
 
 ## LINKS
 chai-jquery https://github.com/chaijs/chai-jquery 
