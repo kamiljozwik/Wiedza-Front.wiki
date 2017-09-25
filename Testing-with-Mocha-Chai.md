@@ -39,7 +39,7 @@ import CommentBox from '../../src/components/comment_box';
 ...
 component = renderComponent(CommentBox);
 ```
-`component` jest wtedy fragmentem HTML, elementem na którym możemy dodawać po kropce kolejne *zapytania* jQuery / jQuery-chai.
+`component` jest wtedy fragmentem HTML, elementem na którym możemy dodawać po kropce kolejne *zapytania* jQuery / chai-jQuery.
 
 Zalecane jest tworzenie pojedynczego pliku z testami dla jednego komponentu. Jeżeli chcemy sprawdzić, czy wewnątrz nadrzędnego komponentu wygenerował się inny komponent, możemy np. sprawdzić w pliku testowym dla nadrzędnego komponentu, czy DOM (zagnieżdżone komponenty) przez niego wyrenderowany posiada klasę, która występuje w podrzędnym komponencie.
 
