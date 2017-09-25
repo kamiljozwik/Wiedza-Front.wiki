@@ -51,5 +51,25 @@ describe('actions', () => {
 
 ```
 
+## Testowanie reducera
+Testujemy, czy zwrócony stan z reducer'a jest taki, jaki oczekujemy w zależności od `action.type` zwróconego przez action creator'a. Sprawdzamy też, czy w przypadku, gdy `action.type` jest dla nas nieznaną wartością, albo gdy jest puste, zwracamy jako stan pustą tablicę, czyli domyślny stan początkowy. Przykładowa składnia:
+``` javascript 
+import { expect } from '../test_helper';                     // nasze zdefiniowane helpery
+import commentReducer from '../../src/reducers/comments';    // reducer
+import { SAVE_COMMENT } from '../../src/actions/types';      // akceptowane typy
+
+describe('Comments Reducer', () => {
+  it('handles action with unknown type', () => {
+    expect(commentReducer(undefined, {})).to.eql([]);    // (".to.eql([])" pochodzi z chai.js) sprawdzamy, czy wywołanie reducera z nieznanym nam action.type albo z pusty, action.type zwróci nam pustą tablicę. 
+  });
+
+  it('handles action of type SAVE_COMMENT', () => {
+    const action = { type: SAVE_COMMENT, payload: 'new comment' };  
+    expect(commentReducer([], action)).to.eql(['new comment']);
+  });
+});
+
+``` 
+
 ## LINKS
 chai-jquery https://github.com/chaijs/chai-jquery 
