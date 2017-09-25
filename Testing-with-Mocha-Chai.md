@@ -33,6 +33,14 @@ describe('NazwaGrupyTestowej', () => {
 });
 
 ```
+Jeżeli używamy pliku test_helper.js, wtedy `component`, który pojawia się w powyższej składni, należy zdefiniować (zakładając, że nasz komponent nazywa się *CommentBox*: 
+``` javascript
+import CommentBox from '../../src/components/comment_box';
+...
+component = renderComponent(CommentBox);
+```
+`component` jest wtedy fragmentem HTML, elementem na którym możemy dodawać po kropce kolejne *zapytania* jQuery / jQuery-chai.
+
 Zalecane jest tworzenie pojedynczego pliku z testami dla jednego komponentu. Jeżeli chcemy sprawdzić, czy wewnątrz nadrzędnego komponentu wygenerował się inny komponent, możemy np. sprawdzić w pliku testowym dla nadrzędnego komponentu, czy DOM (zagnieżdżone komponenty) przez niego wyrenderowany posiada klasę, która występuje w podrzędnym komponencie.
 
 Możemy zagnieżdżać `describe` wewnątrz innych `describe`, żeby wynik testu był bardziej czytelny.`beforeEach` w głównym `describe` wykona się również przed każdym `it` zagnieżdżonym w `describe`. Natomiast zagnieżdżony `beforeEach` wykona się tylko przed zagnieżdżonymi `it`, nie przed tymi, które są w parencie. Zagnieżdżony `it` wykona się w kolejności: parent `beforeEach` -> zagnieżdżony `beforeEach` -> `it` statement. 
