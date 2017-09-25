@@ -38,7 +38,7 @@ import { saveComment } from '../../src/actions'; // importujemy action creatory
 describe('actions', () => {
   describe('saveComment', () => {
     it('has the correct type', () => {     // really we are testing the actions that are returning from action creators - type and payload
-      const action = saveComment();
+      const action = saveComment();        // wywołanie i uruchomienie funkcji w action creatorze. Dzięki temu action creator zwróci type oraz payload
       expect(action.type).to.equal(SAVE_COMMENT);
     });
 
