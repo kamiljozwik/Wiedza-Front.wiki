@@ -41,3 +41,6 @@ od teraz będziemy mieli dostępny `router` jako object dostępny pod `this.cont
 
 Pełna wersja działającego HOC, który przekierowuje nas do `/` gdy nie jesteśmy zalogowani i pokazuje treść 'owiniętego komponentu' gdy jesteśmy zalogowani podstępny pod adresem:
 * https://github.com/kamiljozwik/AdvancedReduxCode/blob/master/hoc/src/components/require_authentication.js
+
+Z naszym HOC resources, moglibyśmy również użyć go tak jak używamy `connect` wewnątrz komponentu Resources eksportować komponent Resources jako `export default Authentication(Resources)`. Wcześniej trzeba zaimportować Authentication. 
+W przykładzie 'owinięcie' jest robione w react-router, jako komponent, który ma się wyświetlić gdy jesteśmy w określonej ścieżce.
