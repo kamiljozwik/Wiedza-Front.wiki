@@ -19,6 +19,8 @@ describe('NazwaGrupyTestowej', () => {
 ```
 Zalecane jest tworzenie pojedynczego pliku z testami dla jednego komponentu. Jeżeli chcemy sprawdzić, czy wewnątrz nadrzędnego komponentu wygenerował się inny komponent, możemy np. sprawdzić w pliku testowym dla nadrzędnego komponentu, czy DOM (zagnieżdżone komponenty) przez niego wyrenderowany posiada klasę, która występuje w podrzędnym komponencie.
 
+Możemy zagnieżdżać `describe` wewnątrz innych `describe`, żeby wynik testu był bardziej czytelny.`beforeEach` w głównym `describe` wykona się również przed każdym `it` zagnieżdżonym w `describe`. Natomiast zagnieżdżony `beforeEach` wykona się tylko przed zagnieżdżonymi `it`, nie przed tymi, które są w parencie.
+
 ## Biblioteka chai-jquery 
 Możemy korzystać z wielu assertions, które już są dostępne w tej bibliotece. Mocno ułatwia tworzenie założeń, czyli tego co jest wykonywane w `expect`. jQuery tylko do testów, nie do produkcyjnej wersji aplikacji.
 Jako, że jest to jQuery, możemy łatwo robić assertion dla elementów z DOM, np. czy element ma daną klasę albo atrybut, np.
