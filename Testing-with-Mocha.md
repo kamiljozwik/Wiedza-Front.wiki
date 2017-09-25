@@ -6,6 +6,7 @@ describe('NazwaGrupyTestowej', () => {
   beforeEach(() => {
     // kod wykonywany przed każdym testem
   });
+
   it('opis pojedynczego testu', () => {
     expect(component).to.have.class('comment-box'); // uogólnione założenie
   });
