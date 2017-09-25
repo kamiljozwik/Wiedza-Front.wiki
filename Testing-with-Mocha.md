@@ -1,6 +1,6 @@
 Podstawowy syntax testu wygląda następująco:
 ``` javascript 
-describe('NazwaGrupy', () => {
+describe('NazwaGrupyTestowej', () => {
 
   beforeEach(() => {
     // kod wykonywany przed każdym testem
@@ -15,4 +15,4 @@ describe('NazwaGrupy', () => {
 });
 
 ```
-
+Zalecane jest tworzenie pojedynczego pliku z testami dla jednego komponentu. 
