@@ -5,6 +5,3 @@ W przypadku Redux, `Connect` jest to to HOC, który ma bezpośrednie połączeni
 ## Samodzielne tworzenie HOC
 W przykładowym projekcie z udemy (Advanced React Redux), tworzony jest HOC, który sprawdza, czy użytkownik jest zalogowany, czy nie. Jeżeli jest zalogowany, wyświetlona zostanie treść tylko dla zalogowanych użytkowników. Wynikowy komponent jest rezultatem połączenia HOC, który sprawdza, czy użytkownik jest zalogowany oraz komponentu, który tylko renderuje HTML. 
 
-
-
-
