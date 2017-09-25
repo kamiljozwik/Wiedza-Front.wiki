@@ -12,6 +12,8 @@ Wyjaśnienie pliku:
 
 Za każdym razem, gdy wywołamy `renderComponent` i podany jako argument klasę komponentu, wyrenderujemy nasz element wewnątrz dokumentu (jako fragment dokumentu) następnie użyjemy ReactDOM, żeby otrzymać reference do HTML, który produkuje komponent i to wszystko 'otaczamy' jQuery `$`, żeby móc używać `jQuery-chai`.
 
+* `$.fn.simulate = function() {}` - każdy element, który stworzymy (znajdziemy) za pomocą jQuery będzie miał dostęp do funkcji `simulate`. (np. `$('div').simulate` )
+
 ## Składnia
 Podstawowy syntax testu wygląda następująco:
 ``` javascript 
