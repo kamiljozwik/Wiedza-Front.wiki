@@ -1,3 +1,4 @@
+## Składnia
 Podstawowy syntax testu wygląda następująco:
 ``` javascript 
 describe('NazwaGrupyTestowej', () => {
