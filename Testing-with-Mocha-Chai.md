@@ -1,3 +1,17 @@
+## Mocha i Chai - przygotowanie pliku z helperami do testowania
+**Mocha** - Load tests, run them one by one, clean up after each.
+
+**Chai** - Helpers for asserting certain properties about the test subject
+
+### Plik **test_helper.js**, który ułatwi nam testowanie:
+* https://github.com/kamiljozwik/AdvancedReduxCode/blob/master/testing/test/test_helper.js
+
+Wyjaśnienie pliku:
+* `jsdom` - javascript implementation of DOM and HTML for use with node.js. Symulujemy DOM tak, żeby mieć do niego dostęp z wiersza poleceń zamiast z przeglądarki.
+* `TestUtils` - pochodzi z Reacta. Opisane w dokumentacji React'a. Tworzy instancję komponentu z jej klasy i umieszcza w symulowanym DOM stworzonym przez jsdom. `renderIntoDocument()` jako argument przyjmuje komponent.
+
+Za każdym razem, gdy wywołamy `renderComponent` i podany jako argument klasę komponentu, wyrenderujemy nasz element wewnątrz dokumentu (jako fragment dokumentu) następnie użyjemy ReactDOM, żeby otrzymać reference do HTML, który produkuje komponent i to wszystko 'otaczamy' jQuery `$`, żeby móc używać `jQuery-chai`.
+
 ## Składnia
 Podstawowy syntax testu wygląda następująco:
 ``` javascript 
@@ -73,4 +87,5 @@ describe('Comments Reducer', () => {
 `expect(commentReducer(undefined, {})).to.eql([]);` -> `undefined` oznacza, że przekazujemy nieznany stan, `{}`, oznacza, że przkazujemy pusty obiekt oznaczający brak action. Robimy to, żeby wewnątrz reducera `action.type` nie wyrzucił błędu mówiące, że action is 'undefined'
 
 ## LINKS
-chai-jquery https://github.com/chaijs/chai-jquery 
+* chaijs http://chaijs.com/api/bdd/
+* chai-jquery https://github.com/chaijs/chai-jquery 
