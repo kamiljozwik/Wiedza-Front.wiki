@@ -6,12 +6,13 @@ describe('NazwaGrupy', () => {
     // kod wykonywany przed każdym testem
   });
   it('opis pojedynczego testu', () => {
-    expect(component).to.have.class('comment-box); // uogólnione założenie
+    expect(component).to.have.class('comment-box'); // uogólnione założenie
   });
 
   it('opis kolejnego testu', () => {
-    expect(component).to.have.class('comment-box);
+    expect(component).to.have.class('comment-box');
   });
 });
 
 ```
+
