@@ -30,7 +30,26 @@ it('has the correct class', () => {
     // expect(component.find('textarea')).to.exist; // inny przykład
   });
 ```
+## Testowanie action creatorów
+W przypadku action creatorów testujemy to co jest zwracane z action creatora, czyli `type` oraz `payload`. Przykładowa składnia:
+``` javascript
+import { saveComment } from '../../src/actions'; // importujemy action creatory
 
+describe('actions', () => {
+  describe('saveComment', () => {
+    it('has the correct type', () => {     // really we are testing the actions that are returning from action creators - type and payload
+      const action = saveComment();
+      expect(action.type).to.equal(SAVE_COMMENT);
+    });
+
+    it('has the correct payload', () => {
+      const action = saveComment('new comment');
+      expect(action.payload).to.equal('new comment');
+    });
+  });
+});
+
+```
 
 ## LINKS
 chai-jquery https://github.com/chaijs/chai-jquery 
