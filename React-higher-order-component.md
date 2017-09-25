@@ -27,3 +27,17 @@ import Resource  // komponent który chcemy 'otoczyć' naszym HOC
 const ComposedComponent = Authentication(Resource);  // wynikowy komponent. ComposedComponent is an instance of Authentication Component
 <ComposedComponent /> // renderowanie wynikowego komponentu (jeżeli użyjemy kodu powyżej, komponent 'Resource' zostanie wyrenderowany bez żadnych zmian, ponieważ HOC tylko zwraca to co mu podany jako argument
 ``` 
+
+### Rozwinięcie podstawowego HOC o dodatkowe funkcjonalnoci
+Kod z poprzedniego paragrafu jest 'szkieletem' każdego HOC. Teraz dodajemy funkcjonalności w zależności od potrzeby.
+
+Możemy wewnątrz naszego HOC użyć innego HOC, np. `connect` z react-redux, żeby dostać się do stanu aplikacji. Jeżeli w naszym HOC chcemy mieć dostęp do react-router, żeby programowo przekierować użytkownika pod wskazany *path*, możemy przed funkcją `render` użyć dostępnego w React *context*:
+``` javascript
+static contextTypes = {    // 'static' tworzy property dla aktualnej klasy, nie dla instancji z tej klasy, ale dla samej klasy.
+      router: React.PropTypes.object
+    }
+```
+od teraz będziemy mieli dostępny `router` jako object dostępny pod `this.context`, czyli np. `this.context.router.push('/')` przeniesie nas do ścieżki (path) `localhost:3000/`
+
+Pełna wersja działającego HOC, który przekierowuje nas do `/` gdy nie jesteśmy zalogowani i pokazuje treść 'owiniętego komponentu' gdy jesteśmy zalogowani podstępny pod adresem:
+* https://github.com/kamiljozwik/AdvancedReduxCode/blob/master/hoc/src/components/require_authentication.js
