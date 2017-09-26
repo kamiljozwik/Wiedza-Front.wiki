@@ -23,7 +23,7 @@ Jeżeli mamy do czynienia z Promisem, wtedy dopinamy do niego `.then` i zwrócon
         // create a new action with the old type (action.type), but
         // replace the promise with the reponse data
         const newAction = { ...action, payload: response };
-        dispatch(newAction);
+        dispatch(newAction);  // wysyłamy nową akcję znowu przez wszystkie middleware od początku
       });
 ```
 
