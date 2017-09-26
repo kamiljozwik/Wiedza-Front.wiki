@@ -1,3 +1,4 @@
+Pełen kod middleware: https://github.com/kamiljozwik/AdvancedReduxCode/blob/master/middlewares/src/middlewares/async.js
 ## Tworzenie middleware
 Podstawowa składnia dla middleware:
 ``` javascript 
