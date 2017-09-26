@@ -9,8 +9,25 @@ export default function({ dispatch }) {  // wywołujemy funkcję z parameterm di
  }
 }
 ```
+Jeżeli chcemy sprawdzić, czy action zwrócona przez action creator jest Promisem, możemy sprawdzić, czy posiada property *then*:
+``` javascript
+if (!action.payload || !action.payload.then) { // jeżeli action nie posiada payload albo action nie jest promisem, nic nie rób z tą akcją, tylko przekaż ją do kolejnego middleware
+      return next(action);
+    }
+```
+Jeżeli mamy do czynienia z Promisem, wtedy dopinamy do niego `.then` i zwróconą wartość z promisa, przekazujemy dalej jako nowy *action*, który następnie znowu przechodzi przez wszystkie middleware, ale, że już nie jest promisem, więc middleware obsługujący promisy przepuści go dalej. 
+``` javascript 
+// Make sure the action's promise resolves
+    action.payload
+      .then(function(response) {
+        // create a new action with the old type (action.type), but
+        // replace the promise with the reponse data
+        const newAction = { ...action, payload: response };
+        dispatch(newAction);
+      });
+```
 
-
+## Dodanie middleware do Reduxa
 Gdy stworzymy już nasz middleware, następnie dodajemy go w głównym pliku index.js do Reduxowego `Store`
 ```
 import Async from './middlewares/async';
