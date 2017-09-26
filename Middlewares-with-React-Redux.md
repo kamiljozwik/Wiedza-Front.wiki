@@ -30,12 +30,13 @@ Jeżeli mamy do czynienia z Promisem, wtedy dopinamy do niego `.then` i zwrócon
 
 ## Dodanie middleware do Reduxa
 Gdy stworzymy już nasz middleware, następnie dodajemy go w głównym pliku index.js do Reduxowego `Store`
-```
+``` javascript
 import Async from './middlewares/async';
-const createStoreWithMiddleware = applyMiddleware(Async)(createStore);
+import Logger from './middlewares/loger';
+const createStoreWithMiddleware = applyMiddleware(Async, Logger)(createStore);
 ```
 a następnie normalnie dodajemy `Provider` do naszej aplikacji React:
-```
+``` javascript
 ReactDOM.render(
   <Provider store={createStoreWithMiddleware(reducers)}>
     <App />
