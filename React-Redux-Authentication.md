@@ -61,3 +61,18 @@ case UNAUTH_USER:
 
 ## Sign up (Rejestracja)
 Musimy zrobić zawsze password confimration. Proces przebiega niemal identycznie jak przy sign in. Action creator tworzy AJAX Request w celu zarejestrowania użytkownika, jeżeli rejestracja przebiegła poprawnie, zwracamy action z typem takim samym jak przy poprawnym zalogowaniu, zapisujemy token, zmieniamy property stanu aplikacji 'authenticated' na true, przekierowujemy na odpowiednią stronę. 
+
+## Autologowanie mając token w *local storage*
+Jeżeli mamy token w *local storage* i wracamy do naszej aplikacji i chcemy, abyśmy od razu byli zalogowani, możemy w głównym pliku *index.js* umieścić następujący fragment kodu przed `ReactDOM.render()`:
+``` javascript
+const createStoreWithMiddleware = applyMiddleware(reduxThunk)(createStore);
+const store = createStoreWithMiddleware(reducers);
+
+const token = localStorage.getItem('token');
+// If we have a token, consider the user to be signed in
+if (token) {
+  // we need to update application state
+  store.dispatch({ type: AUTH_USER });
+}
+```
+
