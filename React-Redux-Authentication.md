@@ -9,3 +9,10 @@ Logowanie wykonywane przez action creator (wywoływane w formularzu zbudowanym p
 Wszystkie te czynności w pliku:
 * https://github.com/kamiljozwik/AdvancedReduxCode/blob/master/auth/client/src/actions/index.js
 
+**Programowe przekierowanie do określonej ścieżki:**
+``` javascript 
+import { browserHistory } from 'react-router';
+...
+browserHistory.push('/feature');  // przekierowanie do określonej ścieżki
+
+```
