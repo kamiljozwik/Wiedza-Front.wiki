@@ -74,5 +74,7 @@ if (token) {
   // we need to update application state
   store.dispatch({ type: AUTH_USER });
 }
+
+ReactDOM.render(...)
 ```
 
