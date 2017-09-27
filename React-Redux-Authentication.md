@@ -44,3 +44,19 @@ case AUTH_ERROR:
 ```
 W wybranym komponencie który ma dostęp do stanu aplikacji możemy wtedy renderować property *error*. W przykładzie z Udemy, to renderowanie jest wykonywane w komponencie *signin.js*
 
+## Sign out (Wylogowanie)
+Pod przyciskiem *Sign-out* możemy miec `Link` do ścieżki (path w react-router), która renderuje komponent, który ma się pokazać po wylogowaniu. W tym komponencie możemy skorzystać z metody `ComponentWillMount() {}` i tam wywołać action creatora, który jest odpowiedzialny za wylogowanie użytkownika. W przykładzie z Udemy jest to action creator nazwany *signoutUser*. Podobnie jak w przypadku zalogowania, zwracamy odpowiedni `action.type` i w reducerze zmieniamy w globalnym stanie aplikacji property *authenticated* na false. Oprócz tego usuwamy JWT z *local storage*. Action creator:
+``` javascript
+export function signoutUser() {
+  localStorage.removeItem('token');
+
+  return { type: UNAUTH_USER };
+}
+```
+oraz `case` w reducerze:
+``` javascript
+case UNAUTH_USER:
+      return { ...state, authenticated: false };
+```
+
+## Sign up (Rejestracja)
