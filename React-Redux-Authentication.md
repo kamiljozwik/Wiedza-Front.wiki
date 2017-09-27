@@ -34,3 +34,13 @@ Możemy zapisać JWT w *local storage* naszej przeglądarki. Dzięki temu, gdy r
 `localStorage.setItem('token', response.data.token);` - 'token' to wybrana przez nas nazwa tego co chcemy zapisać, następnie dane, które chcemy zapisać. `localStorage.setItem` to metoda dostępna w przeglądarce, nie trzeba nic importować.
 
 `localStorage.getItem('token')` pobierze nam tokena.
+
+**Błędne logowanie - nieprawidłowy login bądź hasło**
+
+Możemy w naszym stanie aplikacji mieć oprócz property *authenticated* także property *error*, którą będziemy zmieniać, gdy użytkownik poda złe dane do logowania. Action creator wtedy wysyła action z typem `AUTH_ERROR` a w naszym reducerze mamy kolejny `case`:
+``` javascript
+case AUTH_ERROR:
+      return { ...state, error: action.payload };
+```
+W wybranym komponencie który ma dostęp do stanu aplikacji możemy wtedy renderować property *error*. W przykładzie z Udemy, to renderowanie jest wykonywane w komponencie *signin.js*
+
