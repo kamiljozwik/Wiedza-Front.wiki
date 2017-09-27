@@ -60,3 +60,4 @@ case UNAUTH_USER:
 ```
 
 ## Sign up (Rejestracja)
+Musimy zrobić zawsze password confimration. Proces przebiega niemal identycznie jak przy sign in. Action creator tworzy AJAX Request w celu zarejestrowania użytkownika, jeżeli rejestracja przebiegła poprawnie, zwracamy action z typem takim samym jak przy poprawnym zalogowaniu, zapisujemy token, zmieniamy property stanu aplikacji 'authenticated' na true, przekierowujemy na odpowiednią stronę. 
