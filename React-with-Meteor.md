@@ -44,4 +44,4 @@ export default createContainer(() => {
 
   // return an object.  Whatever we return will be sent to EmployeeList as props - second step 
   return { employees: Employees.find({}).fetch() };  // samo .find({}) tworzy tylko 'cursor', dopiero .fetch() powoduje, że możemy pobrać dane.
-}, EmployeeList);
+}, EmployeeList);  // teraz w naszym komponencie pod props.employees mamy tablicę obiektów employee.
