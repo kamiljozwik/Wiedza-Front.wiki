@@ -13,7 +13,7 @@ Kolejny ważny folder to *import*. Ten folder jest "współdzielony" przez folde
 Folder *server* - wszystko co zapisane tutaj będzie wykonywało się na serwerze, a nie w przeglądarce. Np. obsługa bazy danych. Dla tego m.in. wszystkie `console.log` będą wyświetlać się w oknie terminala zamiast w przeglądarce.
 
 ## Publications
-Wszystkie dane z bazy danych w meteor przesyłane są na zasadzie subscription-publication. Server publikuje pewne dane, które są dostępne dla FrontEnd (React). React subskrybuje publikacje, dostępne na back-endzie.
+Wszystkie dane z bazy danych w meteor przesyłane są na zasadzie subscription-publication. Server publikuje pewne dane, które są dostępne dla FrontEnd (React). React subskrybuje publikacje, dostępne na back-endzie. **Publications and Subscribtions działa tylko do odczytywania danych (HTTP GET)**
 
 Domyślnie, meteor zwraca nam wszystkie dane, gdy robimy zapytanie do bazy danych. Żeby tego uniknąć i tylko pobierać małe ilości danych z bazy danych, w folderze z naszym projektem możemy uruchomić komendę `meteor remove autopublish`.
 
@@ -74,3 +74,4 @@ Możemy naszą subskrypcję przypiąc do click-eventu, wtedy będziemy pobierać
 ``` 
 
 Po kliknięciu nie pobieramy od nowa wszystkich danych, tylko aktualizujemy subskrypcję. Lepiej jednak obsługiwać to w clik handlerze. Nie chcemy re-renderować komponentu, gdy zmieni się stan komponentu, re-renderujemy, gdy pobierzemy dodatkowe dane, więc nie musimy trzymać stanu (np. ilości do tej pory pobranych danych w component state), tylko np. inkrementować jakąś zmienną w funkcji `componentWillMount()`
+
