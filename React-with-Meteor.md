@@ -69,7 +69,8 @@ Meteor.publish('employees', function(argument) {
 ```
 
 Możemy naszą subskrypcję przypiąc do click-eventu, wtedy będziemy pobierać dane po kliknięciu w przycisk. 
-```` javascript 
+``` javascript 
 <button onClick={() => Meteor.subscribe('employees', argument) }>Update<button>
-```
+``` 
+
 Po kliknięciu nie pobieramy od nowa wszystkich danych, tylko aktualizujemy subskrypcję. Lepiej jednak obsługiwać to w clik handlerze. Nie chcemy re-renderować komponentu, gdy zmieni się stan komponentu, re-renderujemy, gdy pobierzemy dodatkowe dane, więc nie musimy trzymać stanu (np. ilości do tej pory pobranych danych w component state), tylko np. inkrementować jakąś zmienną w funkcji `componentWillMount()`
