@@ -39,9 +39,37 @@ import { Employees } from '../../imports/collections/employees';
 
 // createContainer eksportujemy domyślnie:
 export default createContainer(() => {
-  // set up subscription - first step
+  // first step - set up subscription
   Meteor.subscribe('employees');
 
-  // return an object.  Whatever we return will be sent to EmployeeList as props - second step 
+  // second step - return an object.  Whatever we return will be sent to EmployeeList as props 
   return { employees: Employees.find({}).fetch() };  // samo .find({}) tworzy tylko 'cursor', dopiero .fetch() powoduje, że możemy pobrać dane.
 }, EmployeeList);  // teraz w naszym komponencie pod props.employees mamy tablicę obiektów employee.
+```
+
+## Bootstrap i CSS
+Aby dodać bootstrap do projektu Meteor, musimy wykonać komendę w terminalu `meteor add twbs:bootstrap@3.3.6` - tutaj pokazane jak podać dokładną wersję bootsrapa, której chcemy użyć. To wszystko co musimy zrobić, żeby mieć bootstrapa w naszym projekcie. Nie dodajemy nic w HTML.
+
+Jeżeli chcemy dodać własny CSS, wystarczy, że stworzymy folder o nazwie *style* wewnątrz folderu *client* i każdy CSS który tam się znajdzie, będzie dodany do projektu.
+
+## Updating Subscription
+Gdy w naszym komponencie mamy ustawioną subskrypcję na wybraną przez nas publication z front-end, możemy podać dodatkowe argumenty do metody `subscribe`:
+``` javascript
+export default createContainer(() => {
+  // first step - set up subscription
+  Meteor.subscribe('employees', argument);
+
+  // second step .....
+```
+Te argumenty zostaną przekazane do publication na back-endzie:
+``` javascript
+Meteor.publish('employees', function(argument) {
+    return Employees.find({}, { limit: argument });
+  });
+```
+
+Możemy naszą subskrypcję przypiąc do click-eventu, wtedy będziemy pobierać dane po kliknięciu w przycisk. 
+```` javascript 
+<button onClick={() => Meteor.subscribe('employees', argument) }>Update<button>
+```
+Po kliknięciu nie pobieramy od nowa wszystkich danych, tylko aktualizujemy subskrypcję. Lepiej jednak obsługiwać to w clik handlerze. Nie chcemy re-renderować komponentu, gdy zmieni się stan komponentu, re-renderujemy, gdy pobierzemy dodatkowe dane, więc nie musimy trzymać stanu (np. ilości do tej pory pobranych danych w component state), tylko np. inkrementować jakąś zmienną w funkcji `componentWillMount()`
