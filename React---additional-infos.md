@@ -1,4 +1,4 @@
-## REFS
+## Refs
 Dzięki atrybutowi `ref` na elemencie wyprodukowanym przez React, możemy odwołać się bezpośredniego do niego bez potrzeby użycia jQurey, querySelectora albo event.target... Dostęp do tego elementu w naszym komponencie mamy poprzez `this.refs.refName`.
 * Przykładowe użycie - dostęp do wpisanego tekstu w pole input formularza w metodzie obsługującej *submit*:
 ``` javascript
