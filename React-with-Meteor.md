@@ -86,6 +86,20 @@ Domyślnie, za każdym razem gdy chcemy dodać nowy rekord do bazy danych (do Co
 
 W pierwszej kolejności usuwamy *package* `insecure` który jest domyślnie dostarczony z Meteor i pozwala każdemu na zapisywanie i usuwanie danych z bazy danych poprzez terminal: `meteor remove insecure`. Teraz nikt nie może wykonywać operacji na kolekcjach w bazie danych.
 
-W celu bezpiecznego korzystania z bazy danych korzystamy z tzw. _**Metor methods**_ - czyli funkcji, która uruchamia fragment kodu w bezpieczny sposób. Korzystając z Meteor methods, gdy użytkownik chce zapisać dane, znowu uruchamiane są jednocześnie dwa wątki:
+W celu bezpiecznego korzystania z bazy danych korzystamy z tzw. _**Metor methods**_ - czyli funkcji, która uruchamia fragment kodu w bezpieczny sposób (aby np. zaktualizaować rekordy w naszej collection). Korzystając z Meteor methods, gdy użytkownik chce zapisać dane, znowu uruchamiane są jednocześnie dwa wątki:
 * Meteor method uruchamiany jest po stronie klienta i dodaje rekord do lokalnej wersji collection (po stronie klienta) i zostaje on renderowany w komponencie React.
 * w tym samy czasie Meteor method uruchamiany jest na serwerze, tam następuje weryfikacja rekordu, jeżeli jest w porządku, jest zapisywany do bazy danych i wysyłane jest potwierdzenie do clienta, że wszystko jest w porządku. Jeżeli rekord został odrzucony, wysyłane jest powiadomienie, że rekord jest 'zły' i ten rekord wtedy zostaje usunięty również z collection po stronie klienta, nastąpi re-render i rekord już nie będzie widoczny.
+
+Szkielet meteor metod (napisany wewnątrz `./imports/collections/links.js` - zakładamy, że nasza kolekcja nazywa się `links`):
+``` javascript
+Meteor.methods({
+  'links.insert': function(arg) {
+  // business logic przyjmująca argument 'arg'
+  }
+});
+```
+Stworzyliśmy metodę o nazwie `links.insert` i używając tej nazwy możemy ją wywołać w dowolnym miejscu w naszej aplikacji. Wcześniej, plik który zawiera ten kod (oraz definicję kolekcji) należy zaimportować w *main.js* po stronie klienta oraz serwera, bo inaczej nigdy się nie wykona. Wywołanie tej metody w dowolnym komponencie:
+``` javascript
+ Meteor.call('links.insert', arg);  // możemy podać kilka argumentów
+```
+Tak jak napisane wcześniej - wywołanie tej metody spowoduje akcje zarówno po stronie klienta jak i serwera.
