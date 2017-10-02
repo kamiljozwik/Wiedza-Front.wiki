@@ -103,3 +103,13 @@ Stworzyliśmy metodę o nazwie `links.insert` i używając tej nazwy możemy ją
  Meteor.call('links.insert', arg);  // możemy podać kilka argumentów
 ```
 Tak jak napisane wcześniej - wywołanie tej metody spowoduje akcje zarówno po stronie klienta jak i serwera.
+
+Aby wykonać walidację przed zapisem do bazy danych, używamy 'check' oraz 'Match', pochodzących z Meteor'a:
+
+`import { check, Match } from 'meteor/check'`
+
+Wykonujemy to wewnątrz funkcji zdefiniowanej w *metheor method*. Jeżeli walidacja ok - wtedy `check` nic nie zwraca, jeżeli nie jest ok - zwraca Error. `Check` posiada już kilka wbudowanych metod do walidacji, `Match` jest jedną z nich. Użycie `check`:
+``` javascript
+check(toCoSprawdzamy, Match.Where(toCoSprawdzamy => {/* nasza logika walidacji */})) 
+```
+używamy Where, gdy sami tworzymy funkcję walidacyjną - jeżeli ta funkcja zwróci 'true', wtedy `check` przyjmuje, że wszystko jest ok, jeżeli nasza funkcja zwróci 'false', wtedy `check` zwróci błąd. 
