@@ -8,9 +8,9 @@ Dzięki atrybutowi `ref` na elemencie wyprodukowanym przez React, możemy odwoł
   }
 // ......
 <form onSubmit={this.handleSubmit.bind(this)}>
-        <div className="form-group">
-          <input ref="link" className="form-control" />
-        </div>
-        <button className="btn btn-primary">Shorten!</button>
-      </form>
+  <div className="form-group">
+    <input ref="link" className="form-control" />
+  </div>
+  <button className="btn btn-primary">Shorten!</button>
+</form>
 ```
