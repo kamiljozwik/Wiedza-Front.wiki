@@ -103,7 +103,7 @@ Stworzyliśmy metodę o nazwie `links.insert` i używając tej nazwy możemy ją
  Meteor.call('links.insert', arg);  // możemy podać kilka argumentów
 ```
 Tak jak napisane wcześniej - wywołanie tej metody spowoduje akcje zarówno po stronie klienta jak i serwera.
-
+### Walidacja danych
 Aby wykonać walidację przed zapisem do bazy danych, używamy 'check' oraz 'Match', pochodzących z Meteor'a:
 
 `import { check, Match } from 'meteor/check'`
