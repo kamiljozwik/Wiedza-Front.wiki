@@ -75,3 +75,17 @@ Możemy naszą subskrypcję przypiąc do click-eventu, wtedy będziemy pobierać
 
 Po kliknięciu nie pobieramy od nowa wszystkich danych, tylko aktualizujemy subskrypcję. Lepiej jednak obsługiwać to w clik handlerze. Nie chcemy re-renderować komponentu, gdy zmieni się stan komponentu, re-renderujemy, gdy pobierzemy dodatkowe dane, więc nie musimy trzymać stanu (np. ilości do tej pory pobranych danych w component state), tylko np. inkrementować jakąś zmienną w funkcji `componentWillMount()`
 
+## How Meteor Saves Data 
+**By Default (nie najlepsza opcja):**
+
+Domyślnie, za każdym razem gdy chcemy dodać nowy rekord do bazy danych (do Collection), Meteor uruchamia dwa zadania:
+* Zapisanie danych w lokalnej wersji Colection - `collection.insert` (container obserwuje tą kolekcję i re-renderuje komponenty, gdy to się zmieni)
+* Równocześnie w tym samym momencie dane wysyłane są do Front-end i tam rekord zapisywany jest w bazie danych, bez żadnej weryfikacji poprawności danych, bez autoryzacji, itp. Najszybsza i najłatwiejsza metoda. 
+
+**Lepsze podejście (z zabezpieczeniami)**
+
+W pierwszej kolejności usuwamy *package* `insecure` który jest domyślnie dostarczony z Meteor i pozwala każdemu na zapisywanie i usuwanie danych z bazy danych poprzez terminal: `meteor remove insecure`. Teraz nikt nie może wykonywać operacji na kolekcjach w bazie danych.
+
+W celu bezpiecznego korzystania z bazy danych korzystamy z tzw. _**Metor methods**_ - czyli funkcji, która uruchamia fragment kodu w bezpieczny sposób. Korzystając z Meteor methods, gdy użytkownik chce zapisać dane, znowu uruchamiane są jednocześnie dwa wątki:
+* Meteor method uruchamiany jest po stronie klienta i dodaje rekord do lokalnej wersji collection (po stronie klienta)
+* w tym samy czasie Meteor method uruchamiany jest na serwerze, tam następuje weryfikacja rekordu, jeżeli jest w porządku, jest zapisywany do bazy danych i wysyłane jest potwierdzenie do clienta, że wszystko jest w porządku. Jeżeli rekord został odrzucony, wysyłane jest powiadomienie, że rekord jest 'zły' i ten rekord wtedy zostaje usunięty również z collection po stronie klienta.
