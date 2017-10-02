@@ -5,6 +5,18 @@
 Gradient color with opacity:
 * `background: linear-gradient(to right, rgba(80, 190, 190, 0.5) 0, rgba(65, 170, 170, 0.5) 50%, rgba(0, 153, 203, 0.5) 100%)`
 
+## import font into CSS
+``` css
+@font-face {
+	font-family: 'digital-7';
+	src: url('/fonts/digital-7.ttf');
+}
+
+.selector {
+  font-family: 'digital-7';
+}
+```
+
 ## LINKS
 * https://code.tutsplus.com/pl/tutorials/the-30-css-selectors-you-must-memorize--net-16048
 * https://www.w3schools.com/cssref/css_selectors.asp
