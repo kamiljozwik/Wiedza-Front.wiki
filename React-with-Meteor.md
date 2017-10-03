@@ -127,4 +127,4 @@ Obsługę błędów w Meteor (błędów wyrzucanych przez `check`) możemy obsł
       }
     });
 ```
-Używamy setState, że wykonać re-render komponentu.
+Używamy `setState` żeby wykonać re-render komponentu.
