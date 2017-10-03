@@ -112,4 +112,19 @@ Wykonujemy to wewnątrz funkcji zdefiniowanej w *metheor method*. Jeżeli walida
 ``` javascript
 check(toCoSprawdzamy, Match.Where(toCoSprawdzamy => {/* nasza logika walidacji */})) 
 ```
-używamy Where, gdy sami tworzymy funkcję walidacyjną - jeżeli ta funkcja zwróci 'true', wtedy `check` przyjmuje, że wszystko jest ok, jeżeli nasza funkcja zwróci 'false', wtedy `check` zwróci błąd. 
+używamy `Where`, gdy sami tworzymy funkcję walidacyjną - jeżeli ta funkcja zwróci 'true', wtedy `check` przyjmuje, że wszystko jest ok, jeżeli nasza funkcja zwróci 'false', wtedy `check` zwróci błąd. 
+
+**Error handling**
+
+Obsługę błędów w Meteor (błędów wyrzucanych przez `check`) możemy obsługiwać poprzez callback function, podaną jako trzeci argument w `Meteor.call()`. Przykładowe użycie w komponencie React:
+``` javascript
+    Meteor.call('links.insert', this.refs.link.value, (error) => {
+      if (error) {
+        this.setState({ error: 'Enter a valid URL' });
+      } else {
+        this.setState({ error: '' });
+        this.refs.link.value = '';  // nasze pole input z poprzedniego przykładu (wskazane przez ref) zostanie wyczyszczone
+      }
+    });
+```
+Używamy setState, że wykonać re-render komponentu.
