@@ -128,3 +128,30 @@ Obsługę błędów w Meteor (błędów wyrzucanych przez `check`) możemy obsł
     });
 ```
 Używamy `setState` żeby wykonać re-render komponentu.
+
+## Middlewares with Meteor
+Middleware są to funkcje, które są wykonywane na przychodzącym request do servera.
+Żeby dodać middleware do Meteor po stronie backendu, musimy zaimportować w głównym pliku `main.js` servera WebApp:
+``` javascript
+import { WebApp } from 'meteor/webapp';
+```
+Podstawowa składnia middleware:
+``` javascript
+WebApp.connectHandlers.use(req => {  // req = przychodzący request
+ // bussines logic for middleware
+});
+```
+Możemy wcześniej napisać nasz middleware i podać referencję do tej funkcji jako argument dla use: `WebApp.connectHandlers.use(nazwaFunkcji)`
+
+Jeżeli chcemy odczytać URL z którego przyszedł request, możemy użyć modułu `connect-route` z npm. Działa on bardzo podobnie do router w `Express`. Możemy odczytać to co jest po *slash* w URL (http://localhost:3000/JakisAdres) i na podstawie tego wykonać różne funkcje. Przykładowy middleware z `connect-route`:
+``` javascript
+import ConnectRoute from 'connect-route';
+
+Meteor.publish(...);
+
+const middleware = ConnectRoute(function(router) {
+  router.get('/:token', (req) => {  // jeżeli będziemy mieli URL typu http://domena/cokolwiek, wtedy wykonamy callback z req jako parametrem. Jeżeli URL będzie  http://domena/cokolwiek/cosInnego, wtedy nie zadziała. Tylko jeden 'slash' musi być
+    // business logic
+  }); 
+});
+```
