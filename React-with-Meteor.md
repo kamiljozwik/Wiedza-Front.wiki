@@ -150,8 +150,17 @@ import ConnectRoute from 'connect-route';
 Meteor.publish(...);
 
 const middleware = ConnectRoute(function(router) {
-  router.get('/:token', (req) => {  // jeżeli będziemy mieli URL typu http://domena/cokolwiek, wtedy wykonamy callback z req jako parametrem. Jeżeli URL będzie  http://domena/cokolwiek/cosInnego, wtedy nie zadziała. Tylko jeden 'slash' musi być
+  router.get('/:token', (req, res, next) => {  // jeżeli będziemy mieli URL typu http://domena/cokolwiek, wtedy wykonamy callback z req, res, next jako parametrami. Jeżeli URL będzie  http://domena/cokolwiek/cosInnego, wtedy nie zadziała. Tylko jeden 'slash' musi być
     // business logic
   }); 
 });
 ```
+W callback będziemy mieli `req` z property `params: { token: 'cokolwiek'}`. "cokolwiek" oznacza tutaj adres po 'slashu'. 
+
+Jeżeli chcemy zrobić inkrementacje jakiegoś elementu w bazie danych (np. mamy Collection z linkami i każdy link object posiada property 'clicks', która ma zliczać liczbę kliknięć), możemy to zrobić w następujący sposób:
+``` javascript
+const link = Links.findOne({ key: value });
+Links.update(link, { $inc: { clicks: 1 }}); // Links=collection, link=znaleziony pojedynczy rekord, $inc = mongo modifier
+```
+Docs for mongo modifiers in Meteor:
+* https://docs.meteor.com/api/collections.html#modifiers 
