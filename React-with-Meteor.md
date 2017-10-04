@@ -188,6 +188,7 @@ componentWillUnmount(){
 ```
 Taki komponent powinien znaleźć się w oddzielnym pliku. Jak wygląda renderowanie formularza w komponencie pokazane w pliku:
 * https://github.com/kamiljozwik/exampleProj_MeteorCasts/blob/091-authentication-ui-continued/markbin/client/components/accounts.js
+
 Następnie importujemy to do nadrzędnego komponentu i umieszczamy w metodzie `render()` jak każdy inny komponent React.
 
 Obecnie zalogowany użytkownik we wszystkich naszych *meteor methods* jest dostępny pod `this.userId`. Zakładając, że mamy Collection, którego rekordy mają property *ownerId* w którym zapisany jest id usera, który go stworzył, możemy stworzyć publication, która zwraca nam tylko rekordy obecnie zalogowanego użytkownika:
