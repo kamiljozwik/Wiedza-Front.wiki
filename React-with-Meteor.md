@@ -46,6 +46,8 @@ export default createContainer(() => {
   return { employees: Employees.find({}).fetch() };  // samo .find({}) tworzy tylko 'cursor', dopiero .fetch() powoduje, że możemy pobrać dane.
 }, EmployeeList);  // teraz w naszym komponencie pod props.employees mamy tablicę obiektów employee.
 ```
+## Collections
+Kolekcje tworzymy w folderze `imports`. Collection is an array of objects. Są to kolekcje MongoDB.
 
 ## Bootstrap i CSS
 Aby dodać bootstrap do projektu Meteor, musimy wykonać komendę w terminalu `meteor add twbs:bootstrap@3.3.6` - tutaj pokazane jak podać dokładną wersję bootsrapa, której chcemy użyć. To wszystko co musimy zrobić, żeby mieć bootstrapa w naszym projekcie. Nie dodajemy nic w HTML.
@@ -86,18 +88,20 @@ Domyślnie, za każdym razem gdy chcemy dodać nowy rekord do bazy danych (do Co
 
 W pierwszej kolejności usuwamy *package* `insecure` który jest domyślnie dostarczony z Meteor i pozwala każdemu na zapisywanie i usuwanie danych z bazy danych poprzez terminal: `meteor remove insecure`. Teraz nikt nie może wykonywać operacji na kolekcjach w bazie danych.
 
-W celu bezpiecznego korzystania z bazy danych korzystamy z tzw. _**Metor methods**_ - czyli funkcji, która uruchamia fragment kodu w bezpieczny sposób (aby np. zaktualizaować rekordy w naszej collection). Korzystając z Meteor methods, gdy użytkownik chce zapisać dane, znowu uruchamiane są jednocześnie dwa wątki:
+W celu bezpiecznego korzystania z bazy danych korzystamy z tzw. _**Metor methods**_ - czyli funkcji, która uruchamia fragment kodu w bezpieczny sposób (aby np. zaktualizaować rekordy w naszej collection). Protected functions that are executed on both the client and server. Korzystając z Meteor methods, gdy użytkownik chce zapisać dane, znowu uruchamiane są jednocześnie dwa wątki:
 * Meteor method uruchamiany jest po stronie klienta i dodaje rekord do lokalnej wersji collection (po stronie klienta) i zostaje on renderowany w komponencie React.
 * w tym samy czasie Meteor method uruchamiany jest na serwerze, tam następuje weryfikacja rekordu, jeżeli jest w porządku, jest zapisywany do bazy danych i wysyłane jest potwierdzenie do clienta, że wszystko jest w porządku. Jeżeli rekord został odrzucony, wysyłane jest powiadomienie, że rekord jest 'zły' i ten rekord wtedy zostaje usunięty również z collection po stronie klienta, nastąpi re-render i rekord już nie będzie widoczny.
 
 Szkielet meteor metod (napisany wewnątrz `./imports/collections/links.js` - zakładamy, że nasza kolekcja nazywa się `links`):
 ``` javascript
 Meteor.methods({
-  'links.insert': function(arg) {
+  'links.insert': function(arg) { // nie używać arrow function
   // business logic przyjmująca argument 'arg'
   }
 });
 ```
+Przykład użycia *meteor method* w kolekcji. Ta *meteor method* tworzy nowy obiekt w kolekcji, czyli będziemy to mieli praktycznie zawsze w naszej aplikacji (kolekcji): https://gist.github.com/kamiljozwik/d9d89d1cc178e93ba00d8d5a9168c94e
+
 Stworzyliśmy metodę o nazwie `links.insert` i używając tej nazwy możemy ją wywołać w dowolnym miejscu w naszej aplikacji. Wcześniej, plik który zawiera ten kod (oraz definicję kolekcji) należy zaimportować w *main.js* po stronie klienta oraz serwera, bo inaczej nigdy się nie wykona. Wywołanie tej metody w dowolnym komponencie:
 ``` javascript
  Meteor.call('links.insert', arg);  // możemy podać kilka argumentów
@@ -186,3 +190,4 @@ Taki komponent powinien znaleźć się w oddzielnym pliku. Jak wygląda renderow
 * https://github.com/kamiljozwik/exampleProj_MeteorCasts/blob/091-authentication-ui-continued/markbin/client/components/accounts.js
 Następnie importujemy to do nadrzędnego komponentu i umieszczamy w metodzie `render()` jak każdy inny komponent React.
 
+Obecnie zalogowany użytkownik we wszystkich naszych *meteor methods* jest dostępny pod `this.userId`
