@@ -46,6 +46,8 @@ export default createContainer(() => {
   return { employees: Employees.find({}).fetch() };  // samo .find({}) tworzy tylko 'cursor', dopiero .fetch() powoduje, że możemy pobrać dane.
 }, EmployeeList);  // teraz w naszym komponencie pod props.employees mamy tablicę obiektów employee.
 ```
+`createContainer(() => {}, EmployeeList` - do fat arrow function można przekazać jako parametr `props`, wtedy będziemy mieli dostęp do props'ów komponentu:
+`createContainer((props) => {}, EmployeeList`
 ## Collections
 Kolekcje tworzymy w folderze `imports`. Collection is an array of objects. Są to kolekcje MongoDB.
 
