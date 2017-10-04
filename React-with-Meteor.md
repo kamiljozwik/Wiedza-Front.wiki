@@ -19,8 +19,8 @@ Domyślnie, meteor zwraca nam wszystkie dane, gdy robimy zapytanie do bazy danyc
 
 *Publications* definiujemy na serverze (w folderze server). Przykładowa, najprostsza definicja publication dla dowolnej kolekcji MongoDB (limit 20 rekordów):
 ``` javascript
-Meteor.publish('nazwaKolecji', function() {
-    return nazwaKolecji.find({}, { limit: 20 }); // nie zwracamy od razu 20 rekordów, tylko ustwiamy w tym miejscu tzw. 'kursor', który wie, że ma zwrócić 20 rekordów. Wykonanie tylko tego kodu nie zwróci nam nic z bazy danych. Musimy do niego zrobić subskrypcję po stronie React.
+Meteor.publish('nazwaPublikacji', function() {
+    return nazwaPublikacji.find({}, { limit: 20 }); // nie zwracamy od razu 20 rekordów, tylko ustwiamy w tym miejscu tzw. 'kursor', który wie, że ma zwrócić 20 rekordów. Wykonanie tylko tego kodu nie zwróci nam nic z bazy danych. Musimy do niego zrobić subskrypcję po stronie React.
   });
 ```
 
