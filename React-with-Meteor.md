@@ -30,7 +30,7 @@ Subscribtions są dostępne po stronie clienta (React, folder *client*). Subscri
 * `react-addons-pure-render-mixin`- poprzez npm install
 * `react-meteor-data` - wykonując polecenie w terminalu `meteor add react-meteor-data`.
 
-`react-meteor-data` tworzy dla nas *container*, który pozwala nam na przekazanie nowych danych (update danych) do komponentu react'a(it injects data into React component), gdy zmieni się subscrition. Innymi słowy, obserwujemy wybraną przez nas kolekcję MongoDB i gdy ta kolekcja się zmieni (coś w niej się zmieni), przekazujemy wszystkie pobrane rekordy do komponentu React i robimy re-render.
+`react-meteor-data` tworzy dla nas *container*, który pozwala nam na przekazanie nowych danych (update danych) do komponentu react'a (it injects data from collections into React component), gdy zmieni się subscrition. Innymi słowy, obserwujemy wybraną przez nas kolekcję MongoDB i gdy ta kolekcja się zmieni (coś w niej się zmieni), przekazujemy wszystkie pobrane rekordy do komponentu React i robimy re-render.
 
 W komponencie tworzymy container. Przykład gdy nasza kolekcja nazywa się Employees:
 ``` javascript
