@@ -30,7 +30,7 @@ Subscribtions są dostępne po stronie clienta (React, folder *client*). Subscri
 * `react-addons-pure-render-mixin`- poprzez npm install
 * `react-meteor-data` - wykonując polecenie w terminalu `meteor add react-meteor-data`.
 
-`react-meteor-data` tworzy dla nas *container*, który pozwala nam na przekazanie nowych danych (update danych) do komponentu react'a, gdy zmieni się subscrition. Innymi słowy, obserwujemy wybraną przez nas kolekcję MongoDB i gdy ta kolekcja się zmieni (coś w niej się zmieni), przekazujemy wszystkie pobrane rekordy do komponentu React i robimy re-render.
+`react-meteor-data` tworzy dla nas *container*, który pozwala nam na przekazanie nowych danych (update danych) do komponentu react'a(it injects data into React component), gdy zmieni się subscrition. Innymi słowy, obserwujemy wybraną przez nas kolekcję MongoDB i gdy ta kolekcja się zmieni (coś w niej się zmieni), przekazujemy wszystkie pobrane rekordy do komponentu React i robimy re-render.
 
 W komponencie tworzymy container. Przykład gdy nasza kolekcja nazywa się Employees:
 ``` javascript
@@ -164,3 +164,25 @@ Links.update(link, { $inc: { clicks: 1 }}); // Links=collection, link=znaleziony
 ```
 Docs for mongo modifiers in Meteor:
 * https://docs.meteor.com/api/collections.html#modifiers 
+
+## Authentication with Meteor
+Meteor posiada wbudowany system autentykacji - jedyne co musimy zrobić to napisać komponenty z polami do logowania. 
+Żeby z tego skorzystać musimy dodać do Meteor dwa moduły: `meteor add accounts-ui accounts-password`.
+
+Meteor posiada 'UI-rendering library' o nazwie *Blaze*, która w Meteorze posiada już zaimplementowaną logikę potrzebną do renderowania oraz poradzenia sobie z formularzem logowania. Musimy więc użyć tego razem z Reactem - który też de facto jest rendering library. Do tego celu możemy użyć react lifecycle methods: 
+``` javascript
+componentDidMount(){
+  // Render the Blaze accounts form then find the div we just rendered in the 'render' method and place 
+  // the Blaze accounts form in that div
+}
+``` 
+oraz 
+``` javascript
+componentWillUnmount(){
+// Go find the forms we created and destroy them we need to clean up those forms ourselves
+}
+```
+Taki komponent powinien znaleźć się w oddzielnym pliku. Jak wygląda renderowanie formularza w komponencie pokazane w pliku:
+* https://github.com/kamiljozwik/exampleProj_MeteorCasts/blob/091-authentication-ui-continued/markbin/client/components/accounts.js
+Następnie importujemy to do nadrzędnego komponentu i umieszczamy w metodzie `render()` jak każdy inny komponent React.
+
