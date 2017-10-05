@@ -108,7 +108,7 @@ Stworzyliśmy metodę o nazwie `links.insert` i używając tej nazwy możemy ją
 ``` javascript
  Meteor.call('links.insert', [arg], [(error, rVal) => {}]);  // możemy podać kilka argumentów
 ```
-`Meteor.call` może opcjonalnie przyjmować argumenty, natomiast ostatnim argumentem jest opcjonalna callback function, która wykonuje się, gdy wykonana się *Meteor method* i jako argumenty przyjmuje error (jeżeli takowy się pojawi) i wartość zwróconą z *Meteor method*.
+`Meteor.call` może opcjonalnie przyjmować argumenty (podajemy je po przecinku), natomiast ostatnim argumentem jest opcjonalna callback function, która wykonuje się, gdy wykonana się *Meteor method* i jako argumenty przyjmuje error (jeżeli takowy się pojawi) i wartość zwróconą z *Meteor method*.
 Tak jak napisane wcześniej - wywołanie tej metody spowoduje akcje zarówno po stronie klienta jak i serwera.
 ### Walidacja danych
 Aby wykonać walidację przed zapisem do bazy danych, używamy 'check' oraz 'Match', pochodzących z Meteor'a:
