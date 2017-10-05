@@ -41,6 +41,7 @@ import { Employees } from '../../imports/collections/employees';
 export default createContainer(() => {
   // first step - set up subscription
   Meteor.subscribe('employees');
+  // Meteor.subscribe('otherEmployees');   // możemy podać kilka subskrypcji
 
   // second step - return an object.  Whatever we return will be sent to EmployeeList as props 
   return { employees: Employees.find({}).fetch() };  // samo .find({}) tworzy tylko 'cursor', dopiero .fetch() powoduje, że możemy pobrać dane.
