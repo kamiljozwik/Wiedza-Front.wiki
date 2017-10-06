@@ -52,10 +52,10 @@ Podobnie jak w przypadku kolumn, możemy określić liczbę wierszy:
 #content {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
-grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.  
+grid-auto-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.  
 }
 ```
-Raczej rzadko używamy `grid-template-rows`, bo `grid-template-columns` tworzy wiersze automatycznie. Używamy tego, gdy definiujemy siatkę naszej strony i na tej siatce możemy później umieszczać elementy.
+Raczej rzadko używamy `grid-auto-rows`, bo `grid-template-columns` tworzy wiersze automatycznie. Używamy tego, gdy definiujemy siatkę naszej strony i na tej siatce możemy później umieszczać elementy.
 
 Jeżeli chcemy mieć odstępy pomiędzy wierszami i kolumnami, to zamiast używać `margin`, możemy użyć `grid-column-gap` i `grid-row-gap`, jeżeli chcemy tylko odstęp pomiędzy kolumnami (lub tylko wierszami) lub `grid-gap` jeżeli chcemy pomiędzy kolumnami i wierszami:
 ``` css
@@ -63,7 +63,7 @@ Jeżeli chcemy mieć odstępy pomiędzy wierszami i kolumnami, to zamiast używa
 display: grid;
 grid-gap: 10px;
 grid-template-columns: repeat(3, 1fr);
-grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.  
+grid-auto-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.  
 }
 ```
 ## Column and row lines
@@ -99,7 +99,7 @@ Ustawiamy na elemencie z `display: grid` - rodzicu zagnieżdżonych elementów, 
 #content {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
-grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.
+grid-auto-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.
 align-items: start;  // start - na samej górze; end - align to the end (na samym dole)
 }
 ```
@@ -109,7 +109,7 @@ W powyższym przypadku zawartość pojedynczego diva pójdzie na samą górę. W
 #content {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
-grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.
+grid-auto-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.
 justify-items: start;  // start - po lewej; end - align to the rigth (po prawej), center - w środku.
 }
 ```
@@ -120,5 +120,8 @@ div.one{
  justify-self: end;  // umieść element na końcu kolumny
 } // finalnie element będzie w prawym dolnym rogu
 ```
+## Grid areas
+
+
 ## Links
 * https://css-tricks.com/snippets/css/complete-guide-grid/
