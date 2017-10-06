@@ -1,5 +1,5 @@
 ## Intro
-CSS Grid traktuje naszą stronę internetową jako siatkę np. 8x12 i na tej siatce pozycjonuje elementy (na tej siatce układa elementy). Kolejność wystąpienia elementów w HTML nie ma znaczenia. Nie musimy używać *div-ów* agregujących elementy, żeby wypozycjonować je jako grupe. W HTML uzywamy tagów <header>, <main>, <footer>, etc. i te elementy pozycjonujemy. Wcześniej te elementy jednak musimy umieścić w jednym grupującym tagu (wrapper), np. *div*. W CSS na tym grupującym tagu ustawiamy
+CSS Grid traktuje naszą stronę internetową jako siatkę np. 8x12 i na tej siatce pozycjonuje elementy (na tej siatce układa elementy). Kolejność wystąpienia elementów w HTML nie ma znaczenia. Nie musimy używać *div-ów* agregujących elementy, żeby wypozycjonować je jako grupe. W HTML możemy używać tagów np. <header>, <main>, <footer>, etc. i te elementy pozycjonujemy. Wcześniej te elementy jednak musimy umieścić w jednym grupującym tagu (wrapper), np. *div*. W CSS na tym grupującym tagu ustawiamy
 ``` CSS
 #content {
 display: grid;
@@ -70,10 +70,10 @@ grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patr
 Pozwala nam umieścić element w dowolnym miejscu na siatce zamiast domyślnego układania elementów w kolejności wystąpienia w DOM.
 Jeżeli mamy 3 kolumny, to mamy 4 column lines - dodatkowa jedna linia graniczna. 
 ```
-1st  2nd  3rd  4th
--|----|----|----|- 1st
- |div1|div2|div3|
--|----|----|----|- 2nd
+   1st  2nd  3rd  4th
+1st-|----|----|----|- 
+    |div1|div2|div3|
+2nd-|----|----|----|- 
 ```
 To samo dotyczy wierszy.
 
@@ -87,3 +87,9 @@ div.one {
   grid-row: 2 / 4;    // pozycjonowanie dla wiersza
 }
 ```
+Zamiast `grid-column: 1 / 4`, który rozciągnie nam element na 3 kolumny, możemy użyć `grid-column: span 3`. Ten zapis również rozciągnie nam element na trzy kolumny. Pozycja początkowa jest domyślna, w zależności gdzie w DOM znajduje się element.
+
+## Nested Grids
+Na elemencie, który ma nad sobą rodzica z `display: grid` ustawiamy również `display: grid`, ustalamy rozmiar siatki poprzez `grid-template...` i elementy zagnieżdżone będziemy mogli układać na tej siatce.
+
+## Justifying and aligning items
