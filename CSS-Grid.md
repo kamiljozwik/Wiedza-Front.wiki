@@ -55,7 +55,7 @@ grid-template-columns: repeat(3, 1fr);
 grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.  
 }
 ```
-Raczej rzadko używamy `grid-template-rows`, bo `grid-template-columns` tworzy wiersze automatycznie.
+Raczej rzadko używamy `grid-template-rows`, bo `grid-template-columns` tworzy wiersze automatycznie. Używamy tego, gdy definiujemy siatkę naszej strony i na tej siatce możemy później umieszczać elementy.
 
 Jeżeli chcemy mieć odstępy pomiędzy wierszami i kolumnami, to zamiast używać `margin`, możemy użyć `grid-column-gap` i `grid-row-gap`, jeżeli chcemy tylko odstęp pomiędzy kolumnami (lub tylko wierszami) lub `grid-gap` jeżeli chcemy pomiędzy kolumnami i wierszami:
 ``` css
@@ -67,3 +67,23 @@ grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patr
 }
 ```
 ## Column and row lines
+Pozwala nam umieścić element w dowolnym miejscu na siatce zamiast domyślnego układania elementów w kolejności wystąpienia w DOM.
+Jeżeli mamy 3 kolumny, to mamy 4 column lines - dodatkowa jedna linia graniczna. 
+```
+1st  2nd  3rd  4th
+-|----|----|----|- 1st
+ |div1|div2|div3|
+-|----|----|----|- 2nd
+```
+To samo dotyczy wierszy.
+
+Elementy na siatce pozycjonujemy na liniach - np. w przykładzie powyżej możemy powiedzieć, że chcemy mieć element położony od drugiej kolumny w pierwszym wierszu dalej "w prawo"- czyli ustawiamy go na linii *2nd* w kolumnie i linii *1st* w wierszu. Miejsce przecięcia tych linii.
+Pozycjonowanie diva, który jest zagnieżdżony wewnątrz diva z `display: grid`:
+``` css
+div.one {
+  // grid-column-start: 1; początek - pierwsza linia w kolumnie
+  // grid-column-end: 3; koniec - trzecia linia w kolumnie
+  grid-column: 1 / 4;  // shorthand
+  grid-row: 2 / 4;    // pozycjonowanie dla wiersza
+}
+```
