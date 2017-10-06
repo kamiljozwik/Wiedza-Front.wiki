@@ -135,7 +135,7 @@ Następnie na parencie (elemencie z `display: grid`) ustawiamy:
   grid-auto-rows: minmax(100px, auto);
   grid-template-areas: 
    "dowolnaNazwa dowolnaNazwa dowolnaNazwa dowolnaNazwa"    // w pierwszym wierszu w każdej kolumnie mamy 'dowolnaNazwa' (bo 4 razy powtórzone i są 4 kolumny), więc 'dowolnaNazwa' (czyli header) zajmuje cały wiersz
-   "dowolnaNazwa dowolnaNazwa dowolnaNazwa2 dowolnaNazwa2"  // podzielenie drugiego wiersza - połowa dla 'dowolnaNazwa' i połowa dla 'dowolnaNazwa2'
+   "dowolnaNazwa dowolnaNazwa dowolnaNazwa2 dowolnaNazwa2"  // podzielenie drugiego wiersza - połowa dla 'dowolnaNazwa' i połowa dla 'dowolnaNazwa2'. Czyli 'dowolnaNazwa' zajmuje pierwszy i część drugiego wiersza 
 }
 ```
 
