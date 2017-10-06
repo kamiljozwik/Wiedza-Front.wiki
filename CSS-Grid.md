@@ -93,8 +93,8 @@ Zamiast `grid-column: 1 / 4`, który rozciągnie nam element na 3 kolumny, może
 Na elemencie, który ma nad sobą rodzica z `display: grid` ustawiamy również `display: grid`, ustalamy rozmiar siatki poprzez `grid-template...` i elementy zagnieżdżone będziemy mogli układać na tej siatce.
 
 ## Justifying and aligning items
-Ustawiamy na elemencie z `display: grid` - rodzicu zagnieżdżonych elementów, które umieszczamy na siatce.
-* Up and down - align-items:
+Ustawiamy na elemencie z `display: grid` - rodzicu zagnieżdżonych elementów, które umieszczamy na siatce. Wtedy  pozycjonowanie działa dla wszystkich zagnieżdżonych elementach.
+* Up and down: align-items:
 ``` css
 #content {
 display: grid;
@@ -104,12 +104,19 @@ align-items: start;  // start - na samej górze; end - align to the end (na samy
 }
 ```
 W powyższym przypadku zawartość pojedynczego diva pójdzie na samą górę. Wiersz będzie dalej miał min 150px wysokości. Domyślna wartość, jeżeli niczego nie podamy to `align-items: stretch` - rozciągnięcie zawartości div'a na całą szerokość i wysokość elementu na siatce.
-* Left and right:
+* Left and right: justify-items:
 ``` css
 #content {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
 grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.
-justify-items: start;  // start - po lewej; end - align to the rigth (po prawej)
+justify-items: start;  // start - po lewej; end - align to the rigth (po prawej), center - w środku.
 }
+```
+Możemy też pozycjonować każdy element osobno. Wtedy ustawiamy justify-self i align-self na zagnieżdżonym elemencie:
+``` css
+div.one{
+ align-self: end;      // umieść element na samym dole wiersza
+ justify-self: end;  // umieść element na końcu kolumny
+} // finalnie element będzie w prawym dolnym rogu
 ```
