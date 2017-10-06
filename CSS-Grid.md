@@ -121,7 +121,22 @@ div.one{
 } // finalnie element będzie w prawym dolnym rogu
 ```
 ## Grid areas
-
+Zamiast na każdym zagnieżdżonym elemencie ustawiać `grid-column: 1 / 4;`, czyli w ten sposób umieszczać element na siatce, możemy użyć `grid-area`. Każdemu zagnieżdżonemu elementowi możemy nadać property w CSS 
+``` css
+header{  // CSS selector zagnieżdżonego elementu
+grid-area: dowolnaNazwa;
+}
+```
+Następnie na parencie (elemencie z `display: grid`) ustawiamy:
+``` css
+#content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);    // mamy cztery kolumny
+  grid-auto-rows: minmax(100px, auto);
+  grid-template-areas: 
+   "dowolnaNazwa dowolnaNazwa dowolnaNazwa dowolnaNazwa"    // w pierwszym wierszu w każdej kolumnie mamy 'dowolnaNazwa' (bo 4 razy powtórzone i są 4 kolumny), więc 'dowolnaNazwa' zajmuje cały wiersz
+}
+```
 
 ## Links
 * https://css-tricks.com/snippets/css/complete-guide-grid/
