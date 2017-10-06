@@ -138,6 +138,7 @@ Następnie na parencie (elemencie z `display: grid`) ustawiamy:
    "dowolnaNazwa dowolnaNazwa dowolnaNazwa2 dowolnaNazwa2";  // podzielenie drugiego wiersza - połowa dla 'dowolnaNazwa' i połowa dla 'dowolnaNazwa2'. Czyli 'dowolnaNazwa' zajmuje pierwszy i część drugiego wiersza 
 }
 ```
-
+Teraz `grid-template-areas` definują nasz layout. Piszemy wiersz po wierszu (i umieszczamy tyle elementów ile mamy kolumn) jak ma wyglądać nasza strona, umieszczając tam nazwy z `grid-area` zdefiniowanych na każdym zagnieżdżonym elemencie. Jeżeli chcemy, żeby w jakimś wierszu dana kolumna była pusta, umieszczamy tam kropkę: `"dowolnaNazwa dowolnaNazwa . dowolnaNazwa2"`
+ 
 ## Links
 * https://css-tricks.com/snippets/css/complete-guide-grid/
