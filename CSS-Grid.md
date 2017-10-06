@@ -120,3 +120,5 @@ div.one{
  justify-self: end;  // umieść element na końcu kolumny
 } // finalnie element będzie w prawym dolnym rogu
 ```
+## Links
+* https://css-tricks.com/snippets/css/complete-guide-grid/
