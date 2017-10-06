@@ -139,6 +139,9 @@ Następnie na parencie (elemencie z `display: grid`) ustawiamy:
 }
 ```
 Teraz `grid-template-areas` definują nasz layout. Piszemy wiersz po wierszu (i umieszczamy tyle elementów ile mamy kolumn) jak ma wyglądać nasza strona, umieszczając tam nazwy z `grid-area` zdefiniowanych na każdym zagnieżdżonym elemencie. Jeżeli chcemy, żeby w jakimś wierszu dana kolumna była pusta, umieszczamy tam kropkę: `"dowolnaNazwa dowolnaNazwa . dowolnaNazwa2"`
- 
+
+## Responsvie design
+W różnych *media queries* trzymamy różne konfiguracje nadrzędnego elementu (tego z `display: grid`). Zmieniamy wtedy tylko np. liczbę kolumn, `grid-template-areas`, itp. 
+
 ## Links
 * https://css-tricks.com/snippets/css/complete-guide-grid/
