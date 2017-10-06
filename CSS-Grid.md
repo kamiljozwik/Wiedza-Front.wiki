@@ -47,3 +47,23 @@ grid-template-columns: repeat(3, 1fr);
 grid-auto-rows: minmax(150px, auto); minimalnie 150px, maksymalnie tyle, ile dyktuje najwyższy element w wierszu
 }
 ```
+Podobnie jak w przypadku kolumn, możemy określić liczbę wierszy:
+``` css
+#content {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.  
+}
+```
+Raczej rzadko używamy `grid-template-rows`, bo `grid-template-columns` tworzy wiersze automatycznie.
+
+Jeżeli chcemy mieć odstępy pomiędzy wierszami i kolumnami, to zamiast używać `margin`, możemy użyć `grid-column-gap` i `grid-row-gap`, jeżeli chcemy tylko odstęp pomiędzy kolumnami (lub tylko wierszami) lub `grid-gap` jeżeli chcemy pomiędzy kolumnami i wierszami:
+``` css
+#content {
+display: grid;
+grid-gap: 10px;
+grid-template-columns: repeat(3, 1fr);
+grid-template-rows: repeat(3, minmax(150px, auto)); // trzy wiersze, minamx patrz wyżej.  
+}
+```
+## Column and row lines
