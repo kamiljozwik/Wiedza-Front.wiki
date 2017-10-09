@@ -43,6 +43,7 @@ Greeting.propTypes = {
 ```
 Lista wszystkich walidatorów znajduje się pod linkiem:
 * https://reactjs.org/docs/typechecking-with-proptypes.html
+
 You can define default values for your props by assigning to the special defaultProps property:
 ``` javascript
 class Greeting extends React.Component {
