@@ -19,6 +19,7 @@ Gradient color with opacity:
 
 ## LESS docs for LESS 3.0
 * http://lesscss.org/3.x/
+* http://lesscss.org/features
 
 ## LINKS
 * https://code.tutsplus.com/pl/tutorials/the-30-css-selectors-you-must-memorize--net-16048
