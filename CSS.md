@@ -21,6 +21,17 @@ Gradient color with opacity:
 * http://lesscss.org/3.x/
 * http://lesscss.org/features
 
+## CSS only popup (modal)
+
+Aby wykonać popup bez JS można użyć pseudoklasy `:target`. Jeżeli w naszym HTML mamy gdzieś div'a, który ma w sobie kod popup'a, całego div'a domyślnie ukrywamy `display:none`. Tworzymy przycisk na stronie a-tag i jak href ustawiamy id div'a modala. Gdy klikniemy w przycisk, nasz modal jest targetem i można użyć pseudoklasy `:target` i wtedy pokazać modala.
+``` css
+#popup:target {
+display:block;
+}
+```
+Samego popupa (całego nadrzędnego div'a) stylizujemy tak, żeby miał position fixed - nie ruszał się ze scrollem, oraz żeby zajmował całą powierzchnię strony, żeby ustawić tło na szare (efekt wyszarzenia tego co jest za modalem). Natomiast zawartość modala stylizujemy jak potrzeba.
+### URL Net Ninja: https://www.youtube.com/watch?v=6Xfkr9n3LSA&index=5&list=PL4cUxeGkcC9htzG9o-QzCTsGMbmfuF4kk
+
 ## LINKS
 * https://code.tutsplus.com/pl/tutorials/the-30-css-selectors-you-must-memorize--net-16048
 * https://www.w3schools.com/cssref/css_selectors.asp
