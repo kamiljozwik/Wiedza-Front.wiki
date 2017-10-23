@@ -30,7 +30,7 @@ display:block;
 }
 ```
 Samego popupa (całego nadrzędnego div'a) stylizujemy tak, żeby miał position fixed - nie ruszał się ze scrollem, oraz żeby zajmował całą powierzchnię strony, żeby ustawić tło na szare (efekt wyszarzenia tego co jest za modalem). Natomiast zawartość modala stylizujemy jak potrzeba.
-### URL Net Ninja: https://www.youtube.com/watch?v=6Xfkr9n3LSA&index=5&list=PL4cUxeGkcC9htzG9o-QzCTsGMbmfuF4kk
+* URL Net Ninja: https://www.youtube.com/watch?v=6Xfkr9n3LSA&index=5&list=PL4cUxeGkcC9htzG9o-QzCTsGMbmfuF4kk
 
 ## LINKS
 * https://code.tutsplus.com/pl/tutorials/the-30-css-selectors-you-must-memorize--net-16048
