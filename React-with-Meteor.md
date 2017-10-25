@@ -204,3 +204,8 @@ Meteor.publish('nazwaPublikacji', function() {
     return nazwaPublikacji.find({ownerId: this.userId}); 
   });
 ```
+W komponentach React`a mamy informację o aktualnie zalogowanym użytkowniku używając:
+``` javascript
+Meteor.userId(),           // _id of logged in user
+Meteor.user().username,  // username of logged in user
+```
