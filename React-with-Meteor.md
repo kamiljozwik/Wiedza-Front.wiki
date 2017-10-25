@@ -49,6 +49,9 @@ export default createContainer(() => {
 ```
 `createContainer(() => {}, EmployeeList` - do fat arrow function można przekazać jako parametr `props`, wtedy będziemy mieli dostęp do props'ów komponentu wewnątrz funkcji `createContainer`:
 `createContainer((props) => {}, EmployeeList`
+
+Nie musimy podawać pierwszego kroku - czyli subskrypcji. Możemy od razu podać `return` i od razu "obserwować" Kolekcję MongoDB i wynik przechowywać w propsach komponentu. `createContainer` jest Higher Order Componentem okalajcym nasz Reactowy komponent, w którym chcemy mieć dane z Kolekcji MongoDB.
+
 ## Collections
 Kolekcje tworzymy w folderze `imports`. Collection is an array of objects. Są to kolekcje MongoDB.
 
