@@ -4,5 +4,5 @@ Steps to get AirBnB rules on Atom:
 * Packages required in Atom: `linter`, `linter-eslint`,`linter-ui-default`
 
 
-Mój plik .eslintrc:
+## Mój plik .eslintrc:
 * https://gist.github.com/kamiljozwik/d360ca59a0a2ab98a69a8a024900af9e
