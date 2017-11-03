@@ -49,6 +49,14 @@ Często stosowany razem z pseudo-klasami `::before` oraz `::after`:
 ```
 Teraz stylizujemy element który jest bezpośrednio za elementem z klasą .tooltip (tzn. sztucznie umieszczamy tam nowy element pomiędzy klasą .tooltip a następnym elementem z DOM).
 
+## Sibling selector
+The general sibling combinator (~) separates two selectors and matches the second element only if it follows the first element (though not necessarily immediately), and both are children of the same parent element.
+``` css
+input:checked ~ label {
+  // styling
+}
+```
+Powyżej, jeżeli `input` jest "checked", wtedy każdy `label`, który jest na tym samym poziomie co ten input, zostanie wystylizowany. Na tym samym poziomie = ma tego samego rodzica (tag nadrzędny)
 
 ## LINKS
 * https://code.tutsplus.com/pl/tutorials/the-30-css-selectors-you-must-memorize--net-16048
