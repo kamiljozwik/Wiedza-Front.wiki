@@ -32,6 +32,24 @@ display:block;
 Samego popupa (całego nadrzędnego div'a) stylizujemy tak, żeby miał position fixed - nie ruszał się ze scrollem, oraz żeby zajmował całą powierzchnię strony, żeby ustawić tło na szare (efekt wyszarzenia tego co jest za modalem). Natomiast zawartość modala stylizujemy jak potrzeba.
 * URL Net Ninja: https://www.youtube.com/watch?v=6Xfkr9n3LSA&index=5&list=PL4cUxeGkcC9htzG9o-QzCTsGMbmfuF4kk
 
+## CSS content 
+Gdy używamy CSS możemy użyć `content`, który to umieści nam tekst w stylizowanym przez nas elemencie. Jeżeli chcemy, żeby ten tekst był pobierany z HTML, możemy użyć parametru `attr`. Teraz jeżeli stylizujemy element z klasą np. .tooltip i ten element posiada atrybut 'data-toolptip' (nazwa wymyślona przez nas), wtedy możemy odczytać wartość tego atrybutu i umieścić w stylizowanym elemencie:
+``` css
+.tooltip {
+  content: attr(data-tooltip);
+  ...
+}
+```
+Często stosowany razem z pseudo-klasami `::before` oraz `::after`:
+``` css
+.tooltip::after {
+  content: attr(data-tooltip);
+  ...
+}
+```
+Teraz stylizujemy element który jest bezpośrednio za elementem z klasą .tooltip (tzn. sztucznie umieszczamy tam nowy element pomiędzy klasą .tooltip a następnym elementem z DOM).
+
+
 ## LINKS
 * https://code.tutsplus.com/pl/tutorials/the-30-css-selectors-you-must-memorize--net-16048
 * https://www.w3schools.com/cssref/css_selectors.asp
