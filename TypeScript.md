@@ -20,4 +20,9 @@ Jeżeli zadeklarujemy tablicę zawierającą tylko stringi `let hobbies = ["Cook
 ### Tuples
 Tuples = array with mix types and limited number of items. Możemy zadeklarować, jakiego typu są poszczególne elementy w tablicy: `let address: [string, number] = ['Sabały', 12]`.  Zmienna `address` musi być teraz zawsze tablicą, której pierwszy element musi być stringiem a drugi liczbą. 
 
+## Enums
+Tworzymy enum: `enum Color {Gray, Green, Blue}`. Teraz możemy stworzyć zmienną o type _Color_ : `let myColor: Color = Color.Green`. Co ciekawe teraz gdy zrobimy `console.log(myColor)` to zobaczymy `1`, ponieważ elementy enum'a _Color_ dostają kolejne (0,1,2, ..) wartości liczbowe. Możemy jednak te liczby zmienić w enum'ie: `enum Color {Gray, Green=100, Blue}`. Ten sam `console.log` pokaże teraz `100`. `Color.Blue` otrzyma teraz wartość `101` - kolejny element bez bezpośrednio przypisanej wartości liczbowej, zawsze jest o jeden większy od tego, który jest przed nim i ma przypisaną wartość. 
+
+## Any
+Zmienna zadeklarowana o typie _any_ zachowuje się jak standardowa zmienna JS - może przybierać dowolne wartości. 
 
