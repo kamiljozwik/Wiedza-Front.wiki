@@ -26,3 +26,46 @@ Tworzymy enum: `enum Color {Gray, Green, Blue}`. Teraz możemy stworzyć zmienn�
 ## Any
 Zmienna zadeklarowana o typie _any_ zachowuje się jak standardowa zmienna JS - może przybierać dowolne wartości. 
 
+## Functions
+W przypadku funkcji możemy zadeklarować typ zwracanej wartości: 
+``` javascript
+function returnMyName(): string {
+    return myName;
+{
+```
+Gdy nasza funkcja nic nie zwraca (no `return` statement), używamy _void_ jako deklarowany typ. Gdy napiszemy `function nazwaFunkcji(): void {...}` a nasza funkcja mimo wszystko co zwróci, mamy error przy kompilacji.
+
+**Argumenty** - możemy zadeklarować jakiego typu argumenty nasza funkcja akceptuje: `function nazwaFunkcji(value1: number, value2: number): number {...}` - funkcja oczekuje jako argumentów liczb oraz zwracana wartość również musi być liczbą.
+
+
+## Functions as types
+Tworząc zmienną, możemy określić jakiego typu funkcję możemy do niej przypisać jako wartość (funkcje, nie wartości zwracane z funkcji, więc nazwę funkcji podajemy bez cudzysłowowa): `let myFunction: (val1: number, val2: number) => number`. Do zmiennej _myFunction_ możemy przypisać funkcję, która przyjmuje dwa argumenty o typie liczbowym i zwraca liczbę.
+``` javascript
+function multiply(value1: number, value2: number): number {
+    return value1 * value2;
+  }
+
+let myFunction: (val1: number, val2: number) => number;
+
+myFunction = multiply;
+myFunction();
+```
+Powyższy kod nie wyrzuci błędu przy kompilacji. Oczywiście można używać też typu _void_. Nazwy argumentów nie mają znaczenia, tylko ich typy.
+
+## Objects
+Jeżeli zadeklarujemy obiekt np: `let userData = {name: 'Max', age: 27}`, wtedy TS automatycznie przypisuje do zmiennej userData typ _Object_ a także `zapamiętuje sobie`, że ten obiekt posiada properties _name_ o typie _String_ oraz _age_ o typie _Number_. Jeżeli będziemy chcieli zmieniać wartość tej zmiennej, musi ona teraz dokładnie mieć taki sam schemat - muszą być te same nazwy properties (keys) oraz ich wartości (value) muszą mieć typy takie same jak przy początkowej deklaracji. Gdy deklarujemy zmienną bez początkowych wartości: `let userData: {name: string, age: number}` -> to samo co na początku rozdziału. Ta zmienna musi być obiektem o properties _name_ oraz _age_.
+
+## Custom Types with Type Aliases
+Dzięki aliasowi nie musimy zawsze kopiować/wklejać tej samej definicji typu. Gdy jest bardziej rozbudowana dobrze użyć aliasu: `type Complex = {data: number[], output: (all: boolean) => number[]};` -> definicja typu. Użyciu typu: `let complexVar: Complex;`
+
+## Union types
+Używamy gdy chcemy określić, aby typ zmiennej był np. albo cyfrą, albo liczbą ale nie boolean, object, itp. Użycie `let myRealAge: number | string` - teraz ta zmienna może przyjmować wartość _27_ albo _"27"_
+
+## Never
+Używany jako typ dla funkcji. Tego typu używamy, gdy nasza funkcja nigdy niczego nie zwraca, np. wyrzuca błąd `throw new Error('msg')`. Nie mylić z _void_ - _void_ używamy wtedy, gdy nasza funkcja skończy działać i nic nie zwróci. _Never_ używamy gdy nasza funkcja nigdy nie skończyć działać, np. wyrzuci błąd. Może używać w miejscach, gdzie wiemy, że nasza funkcja (nasz kod) nigdy nie powinna 'dotrzeć', bo aplikacja się zawiesi, itp. 
+
+## Nullable
+Możemy określić, czy nasza zmienna może kiedykolwiek przyjąć wartość _null_, czy też nie. Jeżeli użyjemy tego typu, musimy w pliku tsconfig.json dodać w obiekcie `compilerOptions` property `"strictNullChecks": true`. Teraz, gdy jakaś zmienna ma wartość typu _string_, nie można do niej przypisać w trakcie wykonywania kodu wartości `null`. Jeżeli jednak chcemy, żeby jakaś zmienna mogła przyjmować wartość `null` (np. do resetowania jakiejś zmiennej) oraz wartości liczbowe, musimy użyć _union_ : `let variable: number | null`.
+
+## Check types 
+Jeżli chcemy sprawdzić typ zmiennej możemy użyć `typeof`. Nazwę typu zawsze umieszczmy w cudzysłowie `if (typeof nazwaZmiennej == "string") {}`.  
