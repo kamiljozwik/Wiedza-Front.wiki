@@ -69,3 +69,5 @@ Możemy określić, czy nasza zmienna może kiedykolwiek przyjąć wartość _nu
 
 ## Check types 
 Jeżli chcemy sprawdzić typ zmiennej możemy użyć `typeof`. Nazwę typu zawsze umieszczmy w cudzysłowie `if (typeof nazwaZmiennej == "string") {}`.  
+
+# Compiler
