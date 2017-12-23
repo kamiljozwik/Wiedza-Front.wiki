@@ -122,3 +122,43 @@ const person = new Person("Maximilian", "Max");
 Powyżej nowa instancja _person_ będzie miała dostęp do `person.name` oraz `person.username` (np. będziemy mogli zrobić console.log tych wartości), ale nie do `person.type` albo `person.age`, bo są _private_ lub _protected_. Tych możemy używać tylko wewnątrz definicji klasy (np. w metodach klasy, które będą _public_). Metody klasy też mogą być _private_ albo _protected_. 
 
 **Inheritance** działa tak jak w ES6.
+
+## Getters and Setters
+Przykład getter and setter w TS:
+``` javascript
+class Plant {
+    private _species: string = "Default";
+
+    get species() {
+      return this._species;
+    }
+
+    set species(value: string) {
+      if (value.length > 3) {  // przypisz wartość, tylko jeżeli długość większa niż 3
+         this._species = value;
+      } else {
+          this._species = "Default";
+      }
+    }
+}
+
+let plant = new Plant();
+console.log(plant.species); // "Default"
+plant.species = "AB";
+console.log(plant.species); // "Default", bo długość < 3
+plant.species = "Green Plant";
+console.log(plant.species);  // "Green Plant"
+```
+
+## Static Properties and Methods in CLass
+Jeżeli chcemy mieć dostęp do property klasy bez tworzenia jej instancji, możemy użyć słowa _static_. 
+``` javascript
+class Helpers {
+    static PI: number = 3.14;
+    static calcCircumference(diameter: number): number {
+       return this.PI * diameter;
+    }
+}
+
+console.log(2 * Helpers.PI); // będzie ok, gdyby nie było słowa static, wtedy nie możemy dostać się do property klasy, musimy stworzyć instancję i odczytywać z instancji. 
+```
