@@ -184,3 +184,24 @@ class ITProject extends Project {
 }
 ```
 _abstract_ na klasie oznacza, że trzeba ją dziedziczyć, natomiast _abstract_ na metodzie oznacz, że trzeba w nowej, stworzonej przez dziedziczenie klasie, zaimplementować tą metodę (stworzyć dla niej logikę), ale trzeba użyć już podanych parametrów (w klasie abstrakcyjnej) oraz metoda musi zwracać już wcześniej określony typ. 
+
+## Private constructors and singletons
+Stosowane, gdy chcemy mieć tylko jedną instancję danej klasy. Wtedy przed _constructor_ stawiamy słowo _private_. Teraz nie można też tworzyć kolejnych klas przez użycie słowa `class XXX extends YYY`. Wszystko dlatego, że dzięki słowu _private_ przed konstruktorem, konstruktor jest dostępny tylko wewnątrz deklaracji klasy. 
+Żeby stworzyć instancję używamy tego szablonu:
+``` javascript 
+class OnlyOne {
+    private static instance: OnlyOne;
+
+    private constructor(public name: string) {}
+
+    static getInstance() {
+       if (!OnlyOne.instane) {
+          OnlyOne.instance = new OnlyOne('The Only One');
+       }
+       return OnlyOne.instance;
+    }
+}
+
+let wrong = new OnlyOne('The only One'); // Kompilator wyrzuci błąd
+let right = OnlyOne.getInstance(); // Zadziała OK
+```
