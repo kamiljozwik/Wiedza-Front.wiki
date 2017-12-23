@@ -71,3 +71,11 @@ Możemy określić, czy nasza zmienna może kiedykolwiek przyjąć wartość _nu
 Jeżli chcemy sprawdzić typ zmiennej możemy użyć `typeof`. Nazwę typu zawsze umieszczmy w cudzysłowie `if (typeof nazwaZmiennej == "string") {}`.  
 
 # Compiler
+Domyślnie nawet jeżeli mamy błąd w kodzie TypeScript, (np przypisanie wartości 25 do zmiennej o typie string) to kompilator skompiluje nam ten kod i wyrzuci plik JS. Możemy zmienić domyślne zachowanie kompilatora edytując plik _tsconfig.json_ i dodając linię `"noEmitOnError": true` w `CompilerOptions`. Teraz gdy mamy błąd w TS, nie zostanie wygenerowany plik JS.
+
+## Plik konfiguracyjny
+
+**sourceMap** - jesżeli `true`, wtedy przy kompilowaniu stworzy nam się dodatkowo plik nazwaPliku.js.map, który jest dostępny w przeglądarce i zawiera kod TS. Możemy w tym pliku również ustawiać breakpointy i debugować nasz kod TS (zamiast robić to w pliku JS, który de facto jest odczytywany przez przeglądarkę).
+
+**noImplicitAny** - domyślnie, gdy stworzymy nową zmienną i nie nadamy jej typu, dostaje ona domyślnie typ _any_. Jeżeli _noImplicitAny_ ustawimy na _true_, wtedy nie będziemy mogli stworzyć zmiennej bez zadeklarowania jej typu. Typ _any_ również będziemy musieli wpisywać ręcznie. 
+
