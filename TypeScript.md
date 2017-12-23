@@ -97,7 +97,7 @@ class Person {
 }
   }
 ```
-Mamy shorthand, który pozwala w klasie stworzyć property, nadać jej typ i ustawić jako parametr dla funkcji _contructor_: ``` javascript
+Mamy shorthand, który pozwala w klasie stworzyć property, nadać jej typ i ustawić jako parametr dla funkcji _contructor_:  ``` javascript
 class Person {
     constructor (public username: string) {
       // nie musimy podać this.username
