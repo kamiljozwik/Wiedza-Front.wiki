@@ -79,3 +79,4 @@ Domyślnie nawet jeżeli mamy błąd w kodzie TypeScript, (np przypisanie warto�
 
 **noImplicitAny** - domyślnie, gdy stworzymy nową zmienną i nie nadamy jej typu, dostaje ona domyślnie typ _any_. Jeżeli _noImplicitAny_ ustawimy na _true_, wtedy nie będziemy mogli stworzyć zmiennej bez zadeklarowania jej typu. Typ _any_ również będziemy musieli wpisywać ręcznie. 
 
+na stronie [z dokumentacją](www.typescriptlang.org/docs/handbook/tsconfig-json.html) znajdują się inne opcje, które możemy ustawiać w pliku _tsconfig.json_
