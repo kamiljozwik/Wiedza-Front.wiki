@@ -205,3 +205,11 @@ class OnlyOne {
 let wrong = new OnlyOne('The only One'); // Kompilator wyrzuci błąd
 let right = OnlyOne.getInstance(); // Zadziała OK
 ```
+
+## Readonly
+Jeżeli jakaś property jest _public_, wtedy możemy ją również nadpisać (np. _name_ z poprzedniego przykładu, możemy wywołać komendę `right.name = 'Something else'` i zmienimy tą property). Aby mieć pewność, że ta property będzie możliwa do zmiany (nadpisania) tylko w konstruktorze oraz, że będzie publiczna dostępna do odczytu, możemy użyć np. getter. Łatwiejszą metodą jest użycie _readonly_: 
+``` javascript 
+...
+private constructor(public readonly name: string) {}
+...
+
