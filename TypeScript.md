@@ -85,7 +85,7 @@ Na stronie [z dokumentacją](http://www.typescriptlang.org/docs/handbook/tsconfi
 [Na tej stronie](http://kangax.github.io/compat-table/es6/) można sprawdzić, które nowości z ES6 działają prawidłowo z TS. W TS możemy pisać używając składni ES6 a następnie jeżeli w pliku konfiguracyjnym mamy napisane, że chcemy jako wyjściowy plik mieć JS w wersji ES5, TS odpowiednio skompiluje kod ES6 do ES5. 
 
 ## Classess
-Klasy w TS nieco różnią się od tych w ES6. W TS gdy tworzymy properties klasy nie musimy używać słowa _this_, nie musimy używać konstruktora (ale możemy, wtedy trzeba użyć słowa _this_), oraz możemy deklarować properties jako _public_ (domyślnie, dostęp do tego property z każdego miejsca), jako _private_ (dostęp do property tylko z obiektów stworzonych z danej klasy) lub jako _protected_ (dostępne z obiektów, które zostały stworzone z danej klasy, bądź odziedziczyły z danej klasy tą property). W ES6 każda property jest _public_.
+Klasy w TS nieco różnią się od tych w ES6. W TS gdy tworzymy properties klasy nie musimy używać słowa _this_, nie musimy używać konstruktora (ale możemy, wtedy trzeba użyć słowa _this_), oraz możemy deklarować properties jako _public_ (domyślnie, dostęp do tego property z każdego miejsca), jako _private_ (dostępne tylko w klasie, nie może być odziedziczony) lub jako _protected_ (dostępne w klasie w której został zadeklarowany i w klasach które zostały stworzone przez inheritance `class XXX extends YYY`). W ES6 każda property jest _public_.
 ``` javascript
 class Person {
     public name: string;  // nie musimy podawać słowa public, domyślnie jest public, ale można
@@ -97,7 +97,8 @@ class Person {
 }
   }
 ```
-Mamy shorthand, który pozwala w klasie stworzyć property, nadać jej typ i ustawić jako parametr dla funkcji _contructor_:  ``` javascript
+Mamy shorthand, który pozwala w klasie stworzyć property, nadać jej typ i ustawić jako parametr dla funkcji _contructor_:
+``` javascript
 class Person {
     constructor (public username: string) {
       // nie musimy podać this.username
@@ -120,5 +121,4 @@ const person = new Person("Maximilian", "Max");
 ```
 Powyżej nowa instancja _person_ będzie miała dostęp do `person.name` oraz `person.username` (np. będziemy mogli zrobić console.log tych wartości), ale nie do `person.type` albo `person.age`, bo są _private_ lub _protected_. Tych możemy używać tylko wewnątrz definicji klasy (np. w metodach klasy, które będą _public_). Metody klasy też mogą być _private_ albo _protected_. 
 
-## Inheritance
-
+**Inheritance** działa tak jak w ES6.
