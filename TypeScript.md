@@ -81,3 +81,6 @@ Domyślnie nawet jeżeli mamy błąd w kodzie TypeScript, (np przypisanie warto�
 
 Na stronie [z dokumentacją](http://www.typescriptlang.org/docs/handbook/tsconfig-json.html) znajdują się inne opcje, które możemy ustawiać w pliku _tsconfig.json_.
 
+# TypeScript and ES6
+[Na tej stronie](http://kangax.github.io/compat-table/es6/) można sprawdzić, które nowości z ES6 działają prawidłowo z TS. W TS możemy pisać używając składni ES6 a następnie jeżeli w pliku konfiguracyjnym mamy napisane, że chcemy jako wyjściowy plik mieć JS w wersji ES5, TS odpowiednio skompiluje kod ES6 do ES5. 
+
