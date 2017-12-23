@@ -1,4 +1,4 @@
-# Install
+# 1. Install
 * http://www.typescriptlang.org/index.html#download-links - możemy instalować przez Node.js używając npm: `npm install -g typescript`
 
 ## Use
@@ -6,7 +6,7 @@ Plik musi mieć rozszerzenie _.ts_ aby był rozpoznawany jako TypeScript. Ten pl
 
 Jeżeli chcemy kompilować wszystkie pliki _.ts_ znajdujące się w katalogu, możemy użyć komendy `tsc --init`. Stworzy nam się plik _tsconfig.json_. Trochę więcej o tym pliku w rozdziale o kompilatorze. Teraz wystarczy wpisać `tsc` i wszystkie pliki zostaną _.ts_ zostaną skompilowane do JS.
 
-# Using Types 
+# 2. Using Types 
 ## Podstawowe Typy:
 * **string**: `let myName = 'Max'` - TS automatycznie rozpozna, że ta zmienna ma typ _string_ i nie będziemy mogli np. zrobić czegoś takiego: `myName = 28`. Dostaniemy błąd podczas kompilacji. 
 * **number**: może być integer, float, itp. Wszytko brane jako jako _number_
@@ -70,7 +70,7 @@ Możemy określić, czy nasza zmienna może kiedykolwiek przyjąć wartość _nu
 ## Check types 
 Jeżli chcemy sprawdzić typ zmiennej możemy użyć `typeof`. Nazwę typu zawsze umieszczmy w cudzysłowie `if (typeof nazwaZmiennej == "string") {}`.  
 
-# Compiler
+# 3. Compiler
 Domyślnie nawet jeżeli mamy błąd w kodzie TypeScript, (np przypisanie wartości 25 do zmiennej o typie string) to kompilator skompiluje nam ten kod i wyrzuci plik JS. Możemy zmienić domyślne zachowanie kompilatora edytując plik _tsconfig.json_ i dodając linię `"noEmitOnError": true` w `CompilerOptions`. Teraz gdy mamy błąd w TS, nie zostanie wygenerowany plik JS.
 
 ## Plik konfiguracyjny
@@ -81,6 +81,6 @@ Domyślnie nawet jeżeli mamy błąd w kodzie TypeScript, (np przypisanie warto�
 
 Na stronie [z dokumentacją](http://www.typescriptlang.org/docs/handbook/tsconfig-json.html) znajdują się inne opcje, które możemy ustawiać w pliku _tsconfig.json_.
 
-# TypeScript and ES6
+# 4. TypeScript and ES6
 [Na tej stronie](http://kangax.github.io/compat-table/es6/) można sprawdzić, które nowości z ES6 działają prawidłowo z TS. W TS możemy pisać używając składni ES6 a następnie jeżeli w pliku konfiguracyjnym mamy napisane, że chcemy jako wyjściowy plik mieć JS w wersji ES5, TS odpowiednio skompiluje kod ES6 do ES5. 
 
