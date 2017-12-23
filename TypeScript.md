@@ -162,3 +162,25 @@ class Helpers {
 
 console.log(2 * Helpers.PI); // będzie ok, gdyby nie było słowa static, wtedy nie możemy dostać się do property klasy, musimy stworzyć instancję i odczytywać z instancji. 
 ```
+
+## Abstract Classes
+Z tych klas nie można tworzyć instancji. Zawsze trzeba z niej tworzyć nową klasę przez dziedziczenie (`class XXX extends YYY`) i dopiero z tej nowej klasy możemy tworzyć instancje. Metody również mogą być abstrakcyjne
+``` javascript 
+abstract class Project {
+    projectName: string = "Default";
+    budget: number;
+
+    abstract changeName(name: string): void;  // teraz nie podajemy ciała funkcji, tylko zwracany typ. 
+
+    calcBudget() {
+      return this.budget * 2;
+    }
+}
+
+class ITProject extends Project {
+    changeName(name:string): void {
+      this.projectName = name;
+    }
+}
+```
+_abstract_ na klasie oznacza, że trzeba ją dziedziczyć, natomiast _abstract_ na metodzie oznacz, że trzeba w nowej, stworzonej przez dziedziczenie klasie, zaimplementować tą metodę (stworzyć dla niej logikę), ale trzeba użyć już podanych parametrów (w klasie abstrakcyjnej) oraz metoda musi zwracać już wcześniej określony typ. 
