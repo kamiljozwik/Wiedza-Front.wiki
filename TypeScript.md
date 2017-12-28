@@ -243,7 +243,7 @@ console.log(MyMathOperations.calculateCośInnego(10, 24));
 Następnie plik który zawiera importy kompilujemy komendą `tsc app.ts --outFile app.js`. _app.ts_ zawiera importy, _app.js_ to wynikowy plik JS, który będzie zawierał kod ze wszystkich plików _.ts_.
 
 Możemy zagnieżdżać _namespace_. Zagnieżdżony _namespace_ musimy exportować 
-``` javascript
+``` typescript
 namespace MyMath {
     export namespace abcDef {
        export function XYZ {...}
@@ -254,4 +254,4 @@ Do zagnieżdżonych _namespace_ dostajemy się "po kropce".
 
 **Modules** - działa jak w ES6. Przed każdą zmienną lub funkcją w różnych plikach możemy użyć słowa `export ...` a następnie zaimportować to w innym pliku `import {zmienna, funkcja} from "./path/file"`. Ale żeby taki sposób importowania zadziałał, musimy edytować plik `tsconfig.json`. Wewnątrz plik mamy `compilerOption.module = 'commonjs'`, czyli mówimy TS, żeby traktował moduły tak jak vanilla JS - czyli nie możemy importować nic z pliku do pliku. 
 
-Lepszym sposobem jest zainstalowanie _module loadera_, który będzie potrafił importować moduły w trybie _commonjs_. Przykładem takiego loader'a jest [systemjs](https://github.com/systemjs/systemjs)
+Lepszym sposobem jest zainstalowanie _module loadera_, który będzie potrafił importować moduły w trybie _commonjs_. Przykładem takiego loader'a jest [systemjs](https://github.com/systemjs/systemjs) - `npm install systemjs --save`. Postępujemy zgodnie z dokumentacją i w pliku HTML dodajemy odpowiednie tagi _<script>_ 
