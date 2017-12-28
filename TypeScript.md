@@ -215,7 +215,7 @@ private constructor(public readonly name: string) {}
 ```
 # 5. Namespaces and Modules
 **Namespaces** - możliwość grupowania podobnych do siebie (logicznie, funkcjonalnie, itd.) funkcji oraz zmiennych. Używamy słowa kluczowego _namespace_
-``` typescript 
+``` typescript
 namespace MyMathOperations {
     const PI = 3.14; //dostępne tylko wewnątrz namespace, nie globalnie
     export function calculateCośTam(promien: number) {  // ważne - trzeba użyć 'export' 
@@ -232,7 +232,7 @@ console.log(MyMathOperations.calculateCośInnego(10, 24));
 ```
 _Namespace_ możemy mieć w kilku plikach, tzn. w różnych plikach _.ts_ mamy różne funkcje, ale w dalszym ciągu są one ze sobą powiązane na tyle, że mogą należeć do jednego _namespace_ (np. w jednym pliku operacje matematyczne dla okręgów a w drugim dla kwadratów, ale w dalszym ciągu są to operacje matematyczne, więc mogą należeć do tego samego _namespace_). Wtedy w każdym pliku używamy `namespace MyMathOperations {...}`, żeby te funkcje zgrupować, mimo, iż są w różnych plikach. 
 
-Jeżeli chcemy te pliki zaimportować później do jednego pliku, robimy to następująco:
+Jeżeli chcemy te pliki zaimportować później do jednego pliku, robimy to następująco (/// to nie jest komentarz):
 ``` typescript 
 /// <reference path="circleMath.ts" />
 /// <reference path="rectangleMath.ts" />
@@ -240,3 +240,18 @@ Jeżeli chcemy te pliki zaimportować później do jednego pliku, robimy to nast
 console.log(MyMathOperations.calculateCośTam(10)); // zadziała OK. W importowanych plikach mamy zadeklarowany 'namespace'
 console.log(MyMathOperations.calculateCośInnego(10, 24));
 ```
+Następnie plik który zawiera importy kompilujemy komendą `tsc app.ts --outFile app.js`. _app.ts_ zawiera importy, _app.js_ to wynikowy plik JS, który będzie zawierał kod ze wszystkich plików _.ts_.
+
+Możemy zagnieżdżać _namespace_. Zagnieżdżony _namespace_ musimy exportować 
+``` javascript
+namespace MyMath {
+    export namespace abcDef {
+       export function XYZ {...}
+    }
+  }
+```
+Do zagnieżdżonych _namespace_ dostajemy się "po kropce". 
+
+**Modules** - działa jak w ES6. Przed każdą zmienną lub funkcją w różnych plikach możemy użyć słowa `export ...` a następnie zaimportować to w innym pliku `import {zmienna, funkcja} from "./path/file"`. Ale żeby taki sposób importowania zadziałał, musimy edytować plik `tsconfig.json`. Wewnątrz plik mamy `compilerOption.module = 'commonjs'`, czyli mówimy TS, żeby traktował moduły tak jak vanilla JS - czyli nie możemy importować nic z pliku do pliku. 
+
+Lepszym sposobem jest zainstalowanie _module loadera_, który będzie potrafił importować moduły w trybie _commonjs_. Przykładem takiego loader'a jest [systemjs](https://github.com/systemjs/systemjs)
