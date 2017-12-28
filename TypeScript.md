@@ -213,3 +213,21 @@ Jeżeli jakaś property jest _public_, wtedy możemy ją również nadpisać (np
 private constructor(public readonly name: string) {}
 // ...
 ```
+# 5. Namespaces and Modules
+**Namespaces** - możliwość grupowania podobnych do siebie (logicznie, funkcjonalnie, itd.) funkcji oraz zmiennych. Używamy słowa kluczowego _namespace_
+``` javascript 
+namespace MyMathOperations {
+    const PI = 3.14; //dostępne tylko wewnątrz namespace, nie globalnie
+    export function calculateCośTam(promien: number) {  // ważne - trzeba użyć 'export' 
+      return PI * promien;
+    }
+
+    export function calculateCośInnego(promien: number, stalaC: number) {
+      return promien * stalaC;
+    }
+}
+
+console log(MyMathOperations.calculateCośTam(10)); // zadziała OK
+console log(MyMathOperations.calculateCośInnego(10, 24));
+```
+
