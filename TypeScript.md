@@ -215,7 +215,7 @@ private constructor(public readonly name: string) {}
 ```
 # 5. Namespaces and Modules
 **Namespaces** - możliwość grupowania podobnych do siebie (logicznie, funkcjonalnie, itd.) funkcji oraz zmiennych. Używamy słowa kluczowego _namespace_
-``` javascript 
+``` typescript 
 namespace MyMathOperations {
     const PI = 3.14; //dostępne tylko wewnątrz namespace, nie globalnie
     export function calculateCośTam(promien: number) {  // ważne - trzeba użyć 'export' 
@@ -227,7 +227,16 @@ namespace MyMathOperations {
     }
 }
 
-console log(MyMathOperations.calculateCośTam(10)); // zadziała OK
-console log(MyMathOperations.calculateCośInnego(10, 24));
+console.log(MyMathOperations.calculateCośTam(10)); // zadziała OK
+console.log(MyMathOperations.calculateCośInnego(10, 24));
 ```
+_Namespace_ możemy mieć w kilku plikach, tzn. w różnych plikach _.ts_ mamy różne funkcje, ale w dalszym ciągu są one ze sobą powiązane na tyle, że mogą należeć do jednego _namespace_ (np. w jednym pliku operacje matematyczne dla okręgów a w drugim dla kwadratów, ale w dalszym ciągu są to operacje matematyczne, więc mogą należeć do tego samego _namespace_). Wtedy w każdym pliku używamy `namespace MyMathOperations {...}`, żeby te funkcje zgrupować, mimo, iż są w różnych plikach. 
 
+Jeżeli chcemy te pliki zaimportować później do jednego pliku, robimy to następująco:
+``` typescript 
+/// <reference path="circleMath.ts" />
+/// <reference path="rectangleMath.ts" />
+
+console.log(MyMathOperations.calculateCośTam(10)); // zadziała OK. W importowanych plikach mamy zadeklarowany 'namespace'
+console.log(MyMathOperations.calculateCośInnego(10, 24));
+```
