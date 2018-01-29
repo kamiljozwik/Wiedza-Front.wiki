@@ -258,7 +258,7 @@ Lepszym sposobem jest zainstalowanie _module loadera_, który będzie potrafił 
 
 # 6. Interfaces
 Nowe zagadnienie. Nie ma tego w czystym JavaScript - jest tylko w TypeScript. _Interface_ jest swego rodzaju typem zmiennej, który mówi, że ta zmienna na pewno będzie posiadała. Przykładowo:
-``` typescript
+``` javascript
 function greet(person: {name: string}) { // użycie interfejsu - stwierdzamy, że argumentem tej funkcji będzie obiekt, który będzie posiadał property "name" o typie string. Może mieć też jakieś inne dodatkowe property, ale jedną z nich będzie "name" 
     console.log("Hello, " + person.name);
 }
