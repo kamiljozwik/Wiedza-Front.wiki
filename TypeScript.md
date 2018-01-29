@@ -257,7 +257,7 @@ Do zagnieżdżonych _namespace_ dostajemy się "po kropce".
 Lepszym sposobem jest zainstalowanie _module loadera_, który będzie potrafił importować moduły w trybie _commonjs_. Przykładem takiego loader'a jest [systemjs](https://github.com/systemjs/systemjs) - `npm install systemjs --save`. Postępujemy zgodnie z dokumentacją i w pliku HTML dodajemy odpowiednie tagi _<script>_ 
 
 # 6. Interfaces
-Nowe zagadnienie. Nie ma tego w czystym JavaScript - jest tylko w TypeScript. _Interface_ jest swego rodzaju typem zmiennej, który mówi, że ta zmienna na pewno będzie posiadała. Przykładowo:
+Nowe zagadnienie. Nie ma tego w czystym JavaScript - jest tylko w TypeScript. _Interface_ jest typem zmiennej, który mówi, że ta dana zmienna na pewno będzie go posiadała (np. ściśle określone property w obiekcie). Przykładowo:
 ``` javascript
 function greet(person: {name: string}) { // użycie interfejsu - stwierdzamy, że argumentem tej funkcji będzie obiekt, który będzie posiadał property "name" o typie string. Może mieć też jakieś inne dodatkowe property, ale jedną z nich będzie "name" 
     console.log("Hello, " + person.name);
@@ -270,3 +270,19 @@ const person = {
 
 greet(person);  //"Hello, Max"
 ```
+Aby nie deklarować tego samego interfejsu w różnych funkcjach, możemy zadeklarować interfejs wcześniej, nazwać go i używać w wielu miejscach:
+``` javascript
+interface NamedPerson {
+    name: string;
+}
+function greet(person: NamedPerson) { ... } // to samo co w przykładzie powyżej
+function changeName(person: NamedPerson) { ... }
+```
+Uwaga - jeżeli podamy do funkcji z interfejsem obiekt bezpośrednio (bez wcześniejszego deklarowania go jako `const` lub `let`), dostaniemy błąd - bazując na przykładzie z góry: `greet({name: "Max", age: 27})` -> wyrzuci błąd mówiący, że _age_ nie jest zadeklarowana w interfejsie. Bezpośrednio podany _Object literal_ jest bardziej rygorystycznie sprawdzany, niż podanie zmiennej, która jest przypisane do obiektu `const person = {...}`.  Jeżeli jednak chcemy podawać obiekt bezpośrednio, możemy w deklaracji interfejsu podać opcjonalny argument: 
+```
+interface NamedPerson {
+    firstName: string;
+    age?: number;  // 'age' jest teraz opcjonalnym argumentem
+}
+```
+
