@@ -278,11 +278,62 @@ interface NamedPerson {
 function greet(person: NamedPerson) { ... } // to samo co w przykładzie powyżej
 function changeName(person: NamedPerson) { ... }
 ```
-Uwaga - jeżeli podamy do funkcji z interfejsem obiekt bezpośrednio (bez wcześniejszego deklarowania go jako `const` lub `let`), dostaniemy błąd - bazując na przykładzie z góry: `greet({name: "Max", age: 27})` -> wyrzuci błąd mówiący, że _age_ nie jest zadeklarowana w interfejsie. Bezpośrednio podany _Object literal_ jest bardziej rygorystycznie sprawdzany, niż podanie zmiennej, która jest przypisane do obiektu `const person = {...}`.  Jeżeli jednak chcemy podawać obiekt bezpośrednio, możemy w deklaracji interfejsu podać opcjonalny argument: 
-```
+Uwaga - jeżeli podamy do funkcji z interfejsem obiekt bezpośrednio (bez wcześniejszego deklarowania go jako `const` lub `let`), dostaniemy błąd - bazując na przykładzie z góry: `greet({name: "Max", age: 27})` -> wyrzuci błąd mówiący, że _age_ nie jest zadeklarowana w interfejsie. Bezpośrednio podany _Object literal_ jest bardziej rygorystycznie sprawdzany, niż podanie zmiennej, która jest przypisane do obiektu `const person = {...}`.  Jeżeli jednak chcemy podawać obiekt bezpośrednio, możemy w deklaracji interfejsu podać opcjonalne property: 
+``` javascript
 interface NamedPerson {
     firstName: string;
-    age?: number;  // 'age' jest teraz opcjonalnym argumentem
+    age?: number;  // 'age' jest teraz opcjonalnym property
 }
 ```
+Jeżeli wcześniej nie wiem jakie property będą nam potrzebne, możemy użyć specjalnej notacji: 
+``` javascript
+interface NamedPerson {
+    firstName: string;
+    age?: number;  // 'age' jest teraz opcjonalnym property
+    [propName: string]: any; // [] nie jest tu tablicą, taka jest notacja TS - oznacza, że będą jakieś property jeszcze i nie wiemy jakie będą miały typy
+}
+```
+**Metody:** w interfejsie możemy też deklarować metody:
+``` javascript
+interface NamedPerson {
+    firstName: string;
+    greet(lastName: string): void;
+}
+const person: NamedPerson = {
+    name: "Max",
+    age: 27,
+    greet(lastName: string){
+    console.log("Hi, I am " + this.firstName + ' ' + lastName); 
+    }
+};
+person.greet("Nowak") // "Hi, I am Max Nowak" 
+```
+**Interfaces with classes**: Możemy stworzyć klasę bazującą na interfejsie. Wtedy w klasie implementujemy wszystkie property oraz metody, które są zadeklarowane w interfejsie (nie można w klasie oczywiście deklarować opcjonalnych rzeczy):
+``` javascript
+interface NamedPerson {
+    firstName: string;
+    greet(lastName: string): void;
+}
+class Person implements NamedPerson {
+    firstName: string;
+    greet(lastName: string) {
+      console.log("Hi, I am " + this.firstName + ' ' + lastName); 
+    };
+}
+const myPerson = new Person();
+```
+Możemy dodawać kolejne property do klasy, nie tylko te w interfejsie - w interfejsie tylko mówimy tylko, jakie są wymagane property.
 
+**Function Types**: w interfejsie możemy również zadeklarować typ funckcji - czyli jakie argumenty są przyjmowane przez funkcję i co jest zwracane przez funkcję. 
+``` javascript 
+interface NowaFunkcja {
+    (arg1: number, arg2: number): number;
+}
+
+let mojaNowaFunkcja: NowaFunkcja;
+mojaNowaFunkcja = function(value1: number, value2: number) {
+    return (value1 + value2) * 2
+}
+
+console.log(mojaNowaFunkcja(10, 20));  // = 60
+```
