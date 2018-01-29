@@ -337,3 +337,10 @@ mojaNowaFunkcja = function(value1: number, value2: number) {
 
 console.log(mojaNowaFunkcja(10, 20));  // = 60
 ```
+**Interface inheritance:** podobnie jak w klasach, możemy _extends_ interfejsy: 
+``` javascript
+interface AgedPerson extends NamedPerson` {
+    age: 27
+}
+```
+Mamy to wszystko co w interfejsie _AgedPerson_ + nowo dopisane property lub metody.
