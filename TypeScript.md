@@ -255,3 +255,18 @@ Do zagnieżdżonych _namespace_ dostajemy się "po kropce".
 **Modules** - działa jak w ES6. Przed każdą zmienną lub funkcją w różnych plikach możemy użyć słowa `export ...` a następnie zaimportować to w innym pliku `import {zmienna, funkcja} from "./path/file"`. Ale żeby taki sposób importowania zadziałał, musimy edytować plik `tsconfig.json`. Wewnątrz plik mamy `compilerOption.module = 'commonjs'`, czyli mówimy TS, żeby traktował moduły tak jak vanilla JS - czyli nie możemy importować nic z pliku do pliku. 
 
 Lepszym sposobem jest zainstalowanie _module loadera_, który będzie potrafił importować moduły w trybie _commonjs_. Przykładem takiego loader'a jest [systemjs](https://github.com/systemjs/systemjs) - `npm install systemjs --save`. Postępujemy zgodnie z dokumentacją i w pliku HTML dodajemy odpowiednie tagi _<script>_ 
+
+# 6. Interfaces
+Nowe zagadnienie. Nie ma tego w czystym JavaScript - jest tylko w TypeScript. _Interface_ jest swego rodzaju typem zmiennej, który mówi, że ta zmienna na pewno będzie posiadała. Przykładowo:
+``` typescript
+function greet(person: {name: string}) { // użycie interfejsu - stwierdzamy, że argumentem tej funkcji będzie obiekt, który będzie posiadał property "name" o typie string. Może mieć też jakieś inne dodatkowe property, ale jedną z nich będzie "name" 
+    console.log("Hello, " + person.name);
+}
+
+const person = {
+    name: "Max",
+    age: 27
+};
+
+greet(person);  //"Hello, Max"
+```
