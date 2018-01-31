@@ -145,3 +145,4 @@ W różnych *media queries* trzymamy różne konfiguracje nadrzędnego elementu 
 
 ## Links
 * https://css-tricks.com/snippets/css/complete-guide-grid/
+* https://rachelandrew.co.uk/archives/2016/11/26/should-i-try-to-use-the-ie-implementation-of-css-grid-layout/ (IE)
