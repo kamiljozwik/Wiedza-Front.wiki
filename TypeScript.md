@@ -346,3 +346,30 @@ interface AgedPerson extends NamedPerson` {
 Mamy to wszystko co w interfejsie _AgedPerson_ + nowo dopisane property lub metody.
 
 # 7. Generic
+Generic type - dzięki temu możemy dynamicznie definiować typy w TS. Możemy tworzyć ogólne (generic) funkcje, definiując argumenty funkcji jako `:any`, ale wtedy nigdy nie wiemy jakiego typu argument trafi do funkcji, np. 
+``` javascript 
+function echo(data: any) {
+    return data;
+}
+
+console.log(echo("Max").length); // dostaniemy "3" 
+console.log(echo(27).length); // "undefined", ponieważ liczby nie posiadają property "length"
+```
+Zamiast tego, możemy użyć _Generic_. Ta sama funkcja co wyżej stworzona przy użyciu _generic_:
+``` javascript 
+function betterEcho<T>(data: T) { // "T" jako skrót od "type", można użyć dowolnej nazwy, ale musi być wewnątrz "<>"
+    return data;
+}
+
+console.log(betterEcho("Max").length); // dostaniemy "3" 
+console.log(betterEcho<number>("Max")); // kompilator wyrzuci błąd, bo spodziewa się liczby (<number>) jako argumentu
+console.log(betterEcho(27).length); // kompilator TS wyrzuci nam błąd, bo wie, że jako argument podana jest liczba, a ona nie ma property "length"
+```
+`<xxx>` - wewnątrz znaków mniejszości większości wstawiamy najczęściej _T_ jako skrót od _Type_, ale może tam być cokolwiek. W ten sposób tworzymy Generic Type, dzięki temu kompilator wie jaki argument jest podany dla funkcji oraz możemy dynamicznie przed każdym wywołaniem funkcji określać jakiego typu argumenty chcemy przyjąć w funkcji. 
+**Build-in Generic:**  Array is generic type by default. Gdy chcemy mieć array złożoną tylko z samych wartości liczbowych, możemy to uzyskać stosując:
+``` javascript
+const testResults: Array<number> = [3, 3, 5];
+testResults.push(1); // będzie OK
+testResults.push("1"); // błąd kompilatora, bo tabliuca ma być tylko wypełniona liczbami
+console.log(testResults); // [3,3,5,1]
+```
