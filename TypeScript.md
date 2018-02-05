@@ -435,3 +435,23 @@ const simpleMath = new SimpleMath<string, number>();  // T jest stringem, U jest
 simpleMath.baseValue = "10";  // musi być stringem
 simpleMath.multiplyValue = 20;  // musi być liczbą
 console.log(simpleMath.calculate()); // 200
+```
+
+# 7. Decorators
+Experimental feature. Może się zmienić w przyszłych release'ach. Celowo pominięty.
+
+# 8. Using JavaScript Libraries (like jQuery) with TypeScript
+_Przykład z jQuery_: 
+* instalujemy paczkę z npm tak jak przy zwykłym JS `npm --save install jquery`
+* w pliku .ts importujemy jquery `import 'jQuery'`. TS będzie teraz szukał pliku jQuery.js w katalogu głównym. W celu poprawnego załadowania tej bibilioteki musimy posłużyć się _module loaderem_ SystemJS (wspominane było o nim wcześniej). W pliku html, w script-tagu dodajemy do konfiguracji property _map_
+``` javascript
+SystemJS.config ({
+   map: {
+      "jQuery": "node_modules/jquery/dist/jquery.min.js"
+   },
+   baseURL: '/',
+   defaultJSExtensions: true
+ });
+ SystemJS.import('app.js')
+```
+Mimo wszystko dalej będziemy mieli błąd wyrzucany przez kompilator mówiący, że nie zna znaku `$`, gdy użyjemy jQuery. Musimy stworzyć _definition file_ który łączy ze sobą czysty JS i TS. Taki plik kończy się się rozszerzeniem `.dts`. Więcej można poczytać w dokumentacji TS szukając sekcji "Writing Declaration Files". Takie pliki są dość skomplikowane i dla dużych bibliotek jest to sporo pisania. Można jednak poszukać już gotowych rozwiązań. Najwięcej jest na GitHubie w repozytorium [DefinitelyTyped](http://www.github.com/DefinitelyTyped/DefinitelyTyped)
