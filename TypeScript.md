@@ -433,5 +433,5 @@ class SimpleMath<T extends number | string, U extends number | string> {
 
 const simpleMath = new SimpleMath<string, number>();  // T jest stringem, U jest liczbą
 simpleMath.baseValue = "10";  // musi być stringem
-simpleMath.multiplyValue = 20;  musi być liczbą
+simpleMath.multiplyValue = 20;  // musi być liczbą
 console.log(simpleMath.calculate()); // 200
