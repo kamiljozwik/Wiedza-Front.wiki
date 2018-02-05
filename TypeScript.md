@@ -454,4 +454,14 @@ SystemJS.config ({
  });
  SystemJS.import('app.js')
 ```
-Mimo wszystko dalej będziemy mieli błąd wyrzucany przez kompilator mówiący, że nie zna znaku `$`, gdy użyjemy jQuery. Musimy stworzyć _definition file_ który łączy ze sobą czysty JS i TS. Taki plik kończy się się rozszerzeniem `.dts`. Więcej można poczytać w dokumentacji TS szukając sekcji "Writing Declaration Files". Takie pliki są dość skomplikowane i dla dużych bibliotek jest to sporo pisania. Można jednak poszukać już gotowych rozwiązań. Najwięcej jest na GitHubie w repozytorium [DefinitelyTyped](http://www.github.com/DefinitelyTyped/DefinitelyTyped)
+Mimo wszystko dalej będziemy mieli błąd wyrzucany przez kompilator mówiący, że nie zna znaku `$`, gdy użyjemy jQuery. Musimy stworzyć _definition file_ który łączy ze sobą czysty JS i TS. Taki plik kończy się się rozszerzeniem `.d.ts`. Więcej można poczytać w dokumentacji TS szukając sekcji "Writing Declaration Files". Takie pliki są dość skomplikowane i dla dużych bibliotek jest to sporo pisania - jest to informacja jak by taki plik JS wyglądał, gdyby był napisany przy użyciu TS. Można jednak poszukać już gotowych rozwiązań. Najwięcej jest na GitHubie w repozytorium [DefinitelyTyped](http://www.github.com/DefinitelyTyped/DefinitelyTyped). 
+Taki plik kopiujemy do katalogu gdzie jest nasza aplikacja (głównego katalogu) nazywamy go w przypadku jQuery _jquery.d.ts_ i TS już sam sobie go znajdzie. Nigdzie nie trzeba go importować. Teraz znak jQuery _$_ będzie rozpoznawany przez kompilator. 
+
+**Inna opcja do tworzenia plików definicji - lepsza!**
+Instalujemy globalnie package, który zamienia biblioteki JS na TS `npm install -g typings`. Teraz, gdy chcemy mieć plik definicji dla jQuery (taki sam jak wyżej ściągnięty z GitHub'a) uruchamiamy komendę `typings install dt~jquery --global --save`. _dt_ oznacza tutaj repozytorium DefinitelyTyped (to wspominane wcześniej z GitHub'a). _--global_, aby każdy plik w w naszym projekcie miał do niego dostęp, _--save_, aby stworzyć plik JSON z reference do tej paczki. Taki _package.json_ tylko dla plików definicji. Gdy przeniesiemy kod na inną maszynę uruchamiamy `typings install`, aby zainstalować wszystkie pliki tłumaczeń z wygenerowanego pliku _typings.json_.
+
+### Update!
+Wraz z TypeScript 2.0 pojawiła się nowa opcja - _build-in typing manager_. Cały czas korzystamy z tego samego repozytorium _DefinitelyTyped_, ale teraz gdy potrzebujemy pliku definicji (czyli bibliotekę JS przepisaną do TS), pobieramy go komendą `npm install --save-dev @types/jquery` (w przypadku jQuery). Teraz wszystko zapisywane w package.json, nawet pliki definicji. Nie ma dodatkowych JSON'ów, pliki _.d.ts_ zapisują się w folderze _node_modules_. Dużo czyściej i wygodniej niż przy użyciu _typings_.
+
+# 9. TypeScript Workflows
+
