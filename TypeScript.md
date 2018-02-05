@@ -373,3 +373,65 @@ testResults.push(1); // będzie OK
 testResults.push("1"); // błąd kompilatora, bo tabliuca ma być tylko wypełniona liczbami
 console.log(testResults); // [3,3,5,1]
 ```
+Przykład kolejny _genric type_ i _array_:
+function printAll<T>(args: T[]) { // Array of Generics. Wiemy, że chcemy tablicę, ale nie ważne (nie wiemy jeszcze) jakiego typu będą elementy tablicy 
+    args.forEach((element) => console.log(element)); // możemy użyć .forEach, bo wiadomo, że będzie tablica
+}
+
+printAll<string>(["Apple", "Banana"]); // wskazujemy już jakiego typu muszą być elementy tablicy
+```
+**Generic Types:** Generic może być typem również dla zmiennych/stałych, nie tylko dla funkcji:
+``` javascript
+const echo2: <T>(data: T) => T = betterEcho; // stała echo2 może być funkcją, która przyjmuje jeden argument Generic i zwraca go. Z poprzedniego przykładu taką funkcją jest betterEcho, więc ta funkcja została przypisana do echo2.
+
+console.log(echo2<string>("Something")); // "Something"
+```
+**Generic Class:** Generic możemy używać również z klasami. 
+``` javascript 
+class SimpleMath<T> {
+    baseValue: T;
+    multiplyValue: T;
+    calculate(): number {
+      return +this.baseValue * +this.multiplyValue; // ponieważ mamy Generic jako typ dla properties, TS wie, że mogą tam być np. stringi, więc nie będzie mógł wykonać mnożenia. Dlatego wstawienia znaków "+" da znać TS, że to będzie typ na którym można wykonać działania matematyczne (trochę takie oszukanie TS'a). Jeżeli nie wstawimy znaków "+", kompilator wyrzuci Error.
+    }
+}
+
+const simpleMath = new SimpleMath();
+simpleMath.baseValue = 10;
+simpleMath.multiplyValue = 20;
+console.log(simpleMath.calculate()); // 200
+```
+Mimo wszystko, gdy teraz po wartość `simpleMath.baseValue` wstawimy wartość tekstową, nie dostaniemy błędu kompilatora, tylko "NaN" w console.log'u. Możemy użyć `extends`, aby tego się pozbyć.
+``` javascript 
+class SimpleMath<T extends number | string> {  // teraz Generic może być liczbą bądź stringem. Jeżeli wpiszemy "20", będzie to rozpoznane jako liczba 20.
+    baseValue: T;
+    multiplyValue: T;
+    calculate(): number {
+      return +this.baseValue * +this.multiplyValue;
+    }
+}
+
+const simpleMath = new SimpleMath<number>();  // możemy stworzyć klasę z <number> albo <string> tylko.
+simpleMath.baseValue = 10;
+simpleMath.multiplyValue = 20;
+console.log(simpleMath.calculate()); // 200
+
+const simpleMath = new SimpleMath<string>();
+simpleMath.baseValue = "10";
+simpleMath.multiplyValue = "20"; // ale jeżeli wpiszemy coś innego, np. "bla bla", to nie może zostać przetłumaczone na number, więc dostaniemy NaN
+console.log(simpleMath.calculate()); // 200
+```
+**Multiple Generic Types:** Możemy użyć więcej niż jeden Generic w deklaracji klasy. Idąc dalej z poprzednim przykładem:
+``` javascript 
+class SimpleMath<T extends number | string, U extends number | string> {
+    baseValue: T;
+    multiplyValue: U;
+    calculate(): number {
+      return +this.baseValue * +this.multiplyValue;
+    }
+}
+
+const simpleMath = new SimpleMath<string, number>();  // T jest stringem, U jest liczbą
+simpleMath.baseValue = "10";  // musi być stringem
+simpleMath.multiplyValue = 20;  musi być liczbą
+console.log(simpleMath.calculate()); // 200
