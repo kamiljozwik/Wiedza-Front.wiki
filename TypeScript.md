@@ -344,3 +344,5 @@ interface AgedPerson extends NamedPerson` {
 }
 ```
 Mamy to wszystko co w interfejsie _AgedPerson_ + nowo dopisane property lub metody.
+
+# 7. Generic
