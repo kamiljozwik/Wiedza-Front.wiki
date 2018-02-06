@@ -470,7 +470,7 @@ Wraz z TypeScript 2.0 pojawiła się nowa opcja - _build-in typing manager_. Ca�
 Jeżeli przeniesiemy plik tsconfig.JSON do innego folderu niż główny folder projektu (np. do folderu _configs_), wtedy musimy wpisać `tsc -p configs/tsconfig.json`.
 
 ### TypeScript with Webpack
-Potrzebujemy loader'a _ts-loader_ `npm install --save-dev webpack ts-loader`. Gdy już mamy webpack i ts-loader, nie musimy używać SystemsJS do ładowania modułów - webpack zrobi to dla nas. W pliku HTML uruchamiamy _bundle.js_ który wypluje dla nas webpack `<script src="bundle.js"></script>`. W pliku _tsconfig.json_ nie potrzebujemy również property _exclude_ albo _files_ - wszystko to ustawiamy w Webpacku. Z property _compilerOptions_ możemy również usunąć klucze _module_ oraz _sourceMap_. 
+Potrzebujemy loader'a _ts-loader_ `npm install --save-dev webpack ts-loader`. Gdy już mamy webpack i ts-loader, nie musimy używać SystemsJS do ładowania modułów - webpack zrobi to dla nas. W pliku HTML uruchamiamy _bundle.js_ który wypluje dla nas webpack `<script src="bundle.js"></script>`. W pliku _tsconfig.json_ nie potrzebujemy również property _exclude_ albo _files_ - wszystko to ustawiamy w Webpacku. Z property _compilerOptions_ możemy również usunąć klucze _module_ oraz _sourceMap_. Cały czas korzystamy z _typings_.
 
 Dodajemy teraz plik _webpack.config.js_: [Gist - najprostsza wersja](https://gist.github.com/kamiljozwik/d8abc86752b908005853a43b66f0b8cf). W pliku _package.json_ możemy dodać dodatkowe skrypty dla webpacka:
 ``` javascript
