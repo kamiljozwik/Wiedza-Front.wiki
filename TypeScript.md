@@ -464,4 +464,10 @@ Instalujemy globalnie package, który zamienia biblioteki JS na TS `npm install 
 Wraz z TypeScript 2.0 pojawiła się nowa opcja - _build-in typing manager_. Cały czas korzystamy z tego samego repozytorium _DefinitelyTyped_, ale teraz gdy potrzebujemy pliku definicji (czyli bibliotekę JS przepisaną do TS), pobieramy go komendą `npm install --save-dev @types/jquery` (w przypadku jQuery). Teraz wszystko zapisywane w package.json, nawet pliki definicji. Nie ma dodatkowych JSON'ów, pliki _.d.ts_ zapisują się w folderze _node_modules_. Dużo czyściej i wygodniej niż przy użyciu _typings_.
 
 # 9. TypeScript Workflows
+### "tsc" and tsconfig.json file
+`tsc -w` = watch mode. Obserwuje zmiany i rekompiluje pliki .ts. W pliku tsconfig.json mamy property _exclude_, która mówi nam jakich folderów mamy nie uwzględniać w kompilacji (najczęściej "node_modules"), ale możemy też zamiast "exclude" użyć property _files_, która z kolei mówi jakie pliki mamy wziąć pod uwagę podczas kompilacji. Pamiętać, aby umieścić folder `./typings/index.d.ts`, bo inaczej 3rd party libraries nie będą nam się tłumaczyły (jak np. jQuery). Jeżeli wskażemy w property _files_ tylko pliki _.ts_, wtedy również nie będzie brany pod uwagę plik tsconfig.json(!), więc wszelka konfiguracja tam zawarta również nie będzie brana pod uwagę. Wtedy wpisując komendę `tsc` musimy wstawiać flagi (np `tsc --sourceMap`). 
+
+Jeżeli przeniesiemy plik tsconfig.JSON do innego folderu niż główny folder projektu (np. do folderu _configs_), wtedy musimy wpisać `tsc -p configs/tsconfig.json`.
+
+### TypeScript with Webpack
 
