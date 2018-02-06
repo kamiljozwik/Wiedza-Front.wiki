@@ -485,3 +485,4 @@ Pamiętać, żeby zainstalować typescript jako dev-dependency `npm install --sa
 
 Teraz również, gdy importujemy np. jQuery, w pliku nie wpisujemy `import "jQuery"`, bo nie zadziała - nie mamy już większości konfiguracji z pliku _tsconfig.json_ oraz SystemJS (tam było mapowanie dla "jQuery"), ale możemy importować używając np. ES5 `import $ = require("jquery")`.
 
+# 10. TypeScript with ReactJS
