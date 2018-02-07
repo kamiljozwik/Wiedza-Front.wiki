@@ -486,3 +486,74 @@ Pamiętać, żeby zainstalować typescript jako dev-dependency `npm install --sa
 Teraz również, gdy importujemy np. jQuery, w pliku nie wpisujemy `import "jQuery"`, bo nie zadziała - nie mamy już większości konfiguracji z pliku _tsconfig.json_ oraz SystemJS (tam było mapowanie dla "jQuery"), ale możemy importować używając np. ES5 `import $ = require("jquery")`.
 
 # 10. TypeScript with ReactJS
+React jest biblioteką JS, więc potrzebujemy wersji dla TS, tak jak potrzebowaliśmy dla jQuery: `npm install --save-dev @types/react @types/react-dom` (nowe podejście z TS 2.0)
+
+**webpack**
+Potrzebujemy webpacka i ts-loader'a ` npm install webpack ts-loader --save-dev`. Konfiguracja webpack.config.js :
+``` javascript
+module.exports = {
+    entry: "./src/index.tsx",
+    output: {
+        filename: "./dist/bundle.js"
+    },
+
+    // Enable sourcemaps for debugging webpack's output.
+    devtool: "source-map",
+
+    resolve: {
+        // Add '.ts' and '.tsx' as resolvable extensions. Wszystkie rozszerzenia plików, które będą brane pod uwagę przez webpack
+        extensions: ["", ".ts", ".tsx", ".js"] 
+    },
+
+    module: {
+        loaders: [
+            // All files with a '.ts' or '.tsx' extension will be handled by 'ts-loader'.
+            { test: /\.tsx?$/, loader: "ts-loader" }
+        ]
+    }
+};
+```
+Główny plik nasze aplikacji React'owej powinien mieć rozszerzenie _.tsx_, aby bez problemu używać go z JSX -> _index.tsx_. Podobnie z komponentami - rozszerzenie _.tsx_.  Przykładowy komponent React'a napisany w TS (Home.tsx): 
+``` javascript
+import * as React from "react";
+
+interface HomeProps {  // interface dla naszych spodziewanych propsów. 
+    name: string;
+    age: number;
+}
+
+export class Home extends React.Component<HomeProps, {}> {  // React Component is Generic Type. HomeProps - oczekuje na propsy wg. definicji w interfejsie, {} - drugi argument, stan, który również mógłby być zdefiniowany interfejsem. 
+    render() {
+        return (
+            <div>
+                Hello there, {this.props.name}, you are {this.props.age}, right?
+            </div>
+        );
+    }
+}
+```
+Plik _index.tsx_, który korzysta z powyższego komponentu:
+``` javascript
+import * as React from "react";
+import * as ReactDOM from "react-dom";
+
+import { Home } from "./components/Home";
+
+ReactDOM.render(<Home name="Max" age={27}/>, document.getElementById("app"));
+```
+W pliku _package.json_ do skryptów dodajemy `"build": "webpack"`, aby uruchomić webpack'a. 
+Trzeba też pamiętać o tym, aby Typescript była zainstalowany jako dev-dependency i mieć stworzony plik _tsconfig.json_
+``` javascript
+{
+    "compilerOptions": {
+        "module": "commonjs",
+        "target": "es5",
+        "noImplicitAny": false,
+        "sourceMap": false,
+        "jsx": "react"
+    },
+    "exclude": [
+        "node_modules"
+    ]
+}
+```
