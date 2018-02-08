@@ -30,6 +30,7 @@ Jeżeli w nawiasie okrągłym będzie rule, który wygląda jak np: `(react/jsx-
 * 0 = Off
 * 1 = Warning
 * 2 = Error
+
 Przykład jak dostosować tą zasadę jest w pliku [Gist](https://gist.github.com/kamiljozwik/d360ca59a0a2ab98a69a8a024900af9e)
 
 ## Docs
