@@ -32,9 +32,9 @@ Jeżeli w nawiasie okrągłym będzie rule, który wygląda jak np: `(react/jsx-
 * 2 = Error
 
 Wszystkie pluginy:
-[eslint-plugin-react](https://github.com/yannickcr/eslint-plugin-react)
-[eslint-plugin-import](https://github.com/benmosher/eslint-plugin-import)
-[eslint-plugin-jsx-a11y](https://github.com/evcohen/eslint-plugin-jsx-a11y)
+* [eslint-plugin-react](https://github.com/yannickcr/eslint-plugin-react)
+* [eslint-plugin-import](https://github.com/benmosher/eslint-plugin-import)
+* [eslint-plugin-jsx-a11y](https://github.com/evcohen/eslint-plugin-jsx-a11y)
 
 
 Przykład jak dostosować tą zasadę jest w pliku [Gist](https://gist.github.com/kamiljozwik/d360ca59a0a2ab98a69a8a024900af9e)
