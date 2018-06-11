@@ -374,6 +374,7 @@ testResults.push("1"); // błąd kompilatora, bo tabliuca ma być tylko wypełni
 console.log(testResults); // [3,3,5,1]
 ```
 Przykład kolejny _genric type_ i _array_:
+``` javascript
 function printAll<T>(args: T[]) { // Array of Generics. Wiemy, że chcemy tablicę, ale nie ważne (nie wiemy jeszcze) jakiego typu będą elementy tablicy 
     args.forEach((element) => console.log(element)); // możemy użyć .forEach, bo wiadomo, że będzie tablica
 }
