@@ -300,7 +300,7 @@ interface NamedPerson {
     greet(lastName: string): void;
 }
 const person: NamedPerson = {
-    name: "Max",
+    firstName: "Max",
     age: 27,
     greet(lastName: string){
     console.log("Hi, I am " + this.firstName + ' ' + lastName); 
